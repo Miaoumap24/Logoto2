@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.3] - 2026-12-18 (Patch)
+
+- Force le mode production pour dist/server.js afin d'éviter le lancement de Vite sur Render sans NODE_ENV
+
 ## [2.4.2] - 2026-12-18 (Patch)
 
 - Ajout de .bun-version (1.4.5) pour le déploiement Render avec bun.lock v2

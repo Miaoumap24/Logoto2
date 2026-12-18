@@ -27,7 +27,11 @@ app.use(express.json({ limit: '1mb' }));
 
 const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST?.trim() || '0.0.0.0';
-const isProduction = process.env.NODE_ENV === 'production';
+const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+const isBundledServer =
+  path.basename(entryPath) === 'server.js' &&
+  path.basename(path.dirname(entryPath)) === 'dist';
+const isProduction = process.env.NODE_ENV === 'production' || isBundledServer;
 
 let discordClient: Client | null = null;
 let shuttingDown = false;
