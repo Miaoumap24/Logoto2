@@ -2678,8 +2678,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Envoi sécurisé sans afficher de lien'
-                                    : 'Secure upload without showing the URL'}
+                                    ? 'Envoi sécurisé sur nos serveurs'
+                                    : 'Secure upload on ours servers'}
                                 </p>
                               </div>
                               {imageSourceMode === 'thirdparty' && (
