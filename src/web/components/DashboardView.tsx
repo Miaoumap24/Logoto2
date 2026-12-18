@@ -568,7 +568,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
       );
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setAuthError(data.error || (isFr ? 'OAuth Discord indisponible.' : 'Discord OAuth unavailable.'));
+        setAuthError(data.error || (isFr ? 'Authentification Discord indisponible.' : 'Discord Authentification unavailable.'));
         return;
       }
 
@@ -637,8 +637,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setBannerMsg({
         kind: 'ok',
         text: isFr
-          ? 'Logoto initialisé sur Discord (#log-logoto créé).'
-          : 'Logoto initialized on Discord (#log-logoto created).',
+          ? 'Logoto initialisé.'
+          : 'Logoto initialized.',
       });
     } catch {
       setBannerMsg({
@@ -733,8 +733,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
           return;
         }
         const okText = isFr
-          ? `Rôle Logoto Restore activé et synchronisé sur ${syncedCount} salon(s) Logoto.`
-          : `Logoto Restore role enabled and synced across ${syncedCount} Logoto channel(s).`;
+          ? `Logoto Restore activé et synchronisé sur ${syncedCount} salon(s) Logoto.`
+          : `Logoto Restore enabled and synced across ${syncedCount} Logoto channel(s).`;
         setBannerMsg({ kind: 'ok', text: okText });
         setBotConfigFeedback({ kind: 'ok', text: okText });
         return;
@@ -742,8 +742,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
 
       if (updates.restoreRole === false) {
         const okText = isFr
-          ? 'Rôle Logoto Restore désactivé et supprimé du serveur.'
-          : 'Logoto Restore role disabled and removed from the server.';
+          ? 'Logoto Restore désactivé et supprimé du serveur.'
+          : 'Logoto Restore disabled and removed from the server.';
         setBannerMsg({ kind: 'ok', text: okText });
         setBotConfigFeedback({ kind: 'ok', text: okText });
         return;
@@ -777,8 +777,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
         const syncHint = formatSyncAtHint(data.syncAt ?? data.config.syncAt, isFr);
         const okText = data.deferred
           ? isFr
-            ? `Langue du bot enregistrée : ${langName}. File d'attente intelligente : synchronisation Discord prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
-            : `Bot language saved: ${langName}. Smart queue: Discord sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
+            ? `Langue du bot enregistrée : ${langName}. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
+            : `Bot language saved: ${langName}. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
           : isFr
             ? `Langue du bot mise à jour : ${langName}.`
             : `Bot language updated: ${langName}.`;
@@ -917,8 +917,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
     } else if (!isSafeImageUrl(cleanVal)) {
       setFormError(
         isFr
-          ? "L'URL doit commencer par https:// et pointer vers un domaine public valide."
-          : 'URL must start with https:// and point to a valid public host.'
+          ? "L'URL doit commencer par https:// et pointer vers un domaine valide."
+          : 'URL must start with https:// and point to a valid host.'
       );
       return;
     }
@@ -949,12 +949,12 @@ export function DashboardView({ locale }: DashboardViewProps) {
         kind: 'ok',
         text: data.unchanged
           ? isFr
-            ? `Salon #${previewChannelName} déjà à jour (aucun appel Discord nécessaire).`
-            : `Channel #${previewChannelName} is already up to date (no Discord call needed).`
+            ? `Salon #${previewChannelName} déjà à jour.`
+            : `Channel #${previewChannelName} is already up to date.`
           : data.deferred
             ? isFr
-              ? `Salon #${previewChannelName} enregistré dans la file d'attente intelligente. Synchronisation Discord prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
-              : `Channel #${previewChannelName} saved in the smart queue. Discord sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
+              ? `Salon #${previewChannelName} enregistré dans la file d'attente. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
+              : `Channel #${previewChannelName} saved in the queue. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
             : isFr
               ? `Salon #${previewChannelName} enregistré sur Discord.`
               : `Channel #${previewChannelName} saved on Discord.`,
@@ -990,8 +990,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
         kind: 'ok',
         text: data.lixiodImageDeleted
           ? isFr
-            ? 'Salon événement supprimé de Discord et image supprimée de Lixiod.'
-            : 'Event channel deleted from Discord and image deleted from Lixiod.'
+            ? 'événement supprimé.'
+            : 'Event deleted.'
           : isFr
             ? 'Salon événement supprimé de Discord.'
             : 'Event channel deleted from Discord.',
@@ -1083,7 +1083,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
           ...(unchangedCount > 0 ? [`${unchangedCount} inchangé(s)`] : []),
           ...(deferredCount > 0
             ? [
-                `${deferredCount} en file d'attente intelligente${syncHint ? ` (${syncHint})` : ''}`,
+                `${deferredCount} en file d'attente${syncHint ? ` (${syncHint})` : ''}`,
               ]
             : []),
           `${s.skipped} ignoré(s)`,
@@ -1311,8 +1311,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
           text:
             data.error ||
             (isFr
-              ? "Impossible de supprimer l'image sur Lixiod."
-              : 'Failed to delete image from Lixiod.'),
+              ? "Impossible de supprimer l'image."
+              : 'Failed to delete image.'),
         });
         return;
       }
@@ -1326,8 +1326,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setUploadStatusMsg({
         kind: 'ok',
         text: isFr
-          ? 'Image supprimée de Lixiod. Importez une nouvelle image avant d’enregistrer.'
-          : 'Image deleted from Lixiod. Upload a new image before saving.',
+          ? 'Image supprimée. Importez une nouvelle image avant d’enregistrer.'
+          : 'Image deleted. Upload a new image before saving.',
       });
     } catch {
       setUploadStatusMsg({
@@ -1840,8 +1840,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                 <div className="space-y-1">
                   <p className="text-xs font-bold text-[#F2F3F5]">
                     {isFr
-                      ? `Rôle ${detail.config.restoreRoleName || 'Logoto Restore'} détecté sur ce serveur`
-                      : `${detail.config.restoreRoleName || 'Logoto Restore'} role detected on this server`}
+                      ? `${detail.config.restoreRoleName || 'Logoto Restore'} détecté sur ce serveur`
+                      : `${detail.config.restoreRoleName || 'Logoto Restore'} detected on this server`}
                   </p>
                   <p className="text-xs text-[#b9bbbe] leading-relaxed">
                     {detail.botCanManageRoles
@@ -2678,8 +2678,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Envoi sécurisé sur nos serveurs'
-                                    : 'Secure upload on ours servers'}
+                                    ? 'Envoi sécurisé sans afficher de lien'
+                                    : 'Secure upload without showing the URL'}
                                 </p>
                               </div>
                               {imageSourceMode === 'thirdparty' && (
