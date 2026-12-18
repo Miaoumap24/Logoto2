@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Client } from 'discord.js';
 import express from 'express';
 import { startDiscordBot } from './src/bot/client.js';
@@ -25,13 +26,23 @@ app.use((_req, res, next) => {
 });
 app.use(express.json({ limit: '1mb' }));
 
-const port = Number(process.env.PORT) || 3000;
-const host = process.env.HOST?.trim() || '0.0.0.0';
-const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+const currentFilePath = fileURLToPath(import.meta.url);
+const currentFileDir = path.dirname(currentFilePath);
 const isBundledServer =
-  path.basename(entryPath) === 'server.js' &&
-  path.basename(path.dirname(entryPath)) === 'dist';
+  path.basename(currentFilePath) === 'server.js' &&
+  path.basename(currentFileDir) === 'dist';
 const isProduction = process.env.NODE_ENV === 'production' || isBundledServer;
+
+const defaultPort = isProduction ? 10000 : 3000;
+const parsedPort = Number(process.env.PORT);
+const port =
+  Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535
+    ? parsedPort
+    : defaultPort;
+const host = process.env.HOST?.trim() || '0.0.0.0';
+const distDir = isBundledServer
+  ? currentFileDir
+  : path.resolve(process.cwd(), 'dist');
 
 let discordClient: Client | null = null;
 let shuttingDown = false;
@@ -237,8 +248,10 @@ async function setupFrontend(): Promise<void> {
     return;
   }
 
-  const distDir = path.resolve(process.cwd(), 'dist');
   const indexHtmlPath = path.join(distDir, 'index.html');
+  if (!fs.existsSync(indexHtmlPath)) {
+    console.warn(`[Logoto] Static frontend file not found at ${indexHtmlPath} — serving fallback response on GET /`);
+  }
 
   app.use(express.static(distDir, { index: false }));
 
@@ -252,13 +265,22 @@ async function setupFrontend(): Promise<void> {
 }
 
 async function bootstrap(): Promise<void> {
+  console.log(
+    `[Logoto] Starting server (mode=${isProduction ? 'production' : 'development'}, bind=${host}:${port}, dist=${distDir})`
+  );
   await setupFrontend();
 
   const server = app.listen(port, host, () => {
     console.log(`[Logoto] Web & keep-alive HTTP server listening on ${host}:${port}`);
+    console.log('[Logoto] Initializing Discord bot in background...');
     void startDiscordBot()
       .then((client) => {
         discordClient = client;
+        if (client) {
+          console.log('[Logoto] Discord bot initialization handed off to gateway.');
+        } else {
+          console.warn('[Logoto] Discord bot disabled or failed to connect; HTTP server remains online.');
+        }
       })
       .catch((err) => {
         console.error('[Logoto] Failed to start Discord bot:', err);
@@ -317,4 +339,7 @@ async function bootstrap(): Promise<void> {
   });
 }
 
-void bootstrap();
+bootstrap().catch((err) => {
+  console.error('[Logoto] Fatal error during server bootstrap:', err);
+  process.exit(1);
+});

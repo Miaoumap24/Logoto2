@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.4] - 2026-12-18 (Patch)
+
+- Résolution dist/ via import.meta.url, fallback port 10000 en production et gestion d'erreurs Discord au démarrage
+
 ## [2.4.3] - 2026-12-18 (Patch)
 
 - Force le mode production pour dist/server.js afin d'éviter le lancement de Vite sur Render sans NODE_ENV

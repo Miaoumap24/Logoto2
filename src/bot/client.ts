@@ -90,6 +90,16 @@ export async function startDiscordBot(): Promise<Client | null> {
     partials: [Partials.Channel],
   });
 
+  client.on(Events.Error, (err) => {
+    console.error('[Logoto] Discord client error:', err);
+  });
+  client.on(Events.ShardError, (err, shardId) => {
+    console.error(`[Logoto] Discord shard #${shardId} error:`, err);
+  });
+  client.on(Events.Warn, (info) => {
+    console.warn('[Logoto] Discord client warning:', info);
+  });
+
   registerLifecycleEvents(client);
   registerDebugCommands(client);
 
@@ -162,10 +172,12 @@ export async function startDiscordBot(): Promise<Client | null> {
   }
 
   try {
+    console.log('[Logoto] Connecting to Discord gateway...');
     await client.login(token);
     return client;
   } catch (err) {
     console.error('[Logoto] ALERTE: Échec de connexion à Discord (vérifiez TOKEN) :', err);
+    client.destroy();
     return null;
   }
 }
