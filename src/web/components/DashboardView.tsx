@@ -2250,8 +2250,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   </div>
                   <p className="text-xs text-[#b9bbbe] leading-relaxed max-w-xl">
                     {isFr
-                      ? 'Crée un rôle sans permission serveur globale, l’ajoute au bot et copie ses permissions sur les salons Logoto. Si vous retirez puis réinvitez le bot, ce rôle permet de retrouver automatiquement la configuration.'
-                      : 'Creates a role with no server-wide permissions, assigns it to the bot, and mirrors Logoto’s channel permissions. If you remove and re-invite the bot, this role lets it recover your configuration.'}
+                      ? 'Si vous retirez puis réinvitez le bot, Logoto Restore permet de retrouver automatiquement la configuration.'
+                      : 'If you remove and re-invite the bot, Logoto Restore lets it recover your configuration.'}
                   </p>
                 </div>
 
@@ -2638,8 +2638,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                           <span className="text-[#a3ab72]">
                             {imageSourceMode === 'thirdparty'
                               ? isFr
-                                ? 'Service tiers'
-                                : 'Third-party'
+                                ? 'Nos serveurs'
+                                : 'Ours servers'
                               : imageSourceMode === 'discord'
                                 ? 'Discord'
                                 : isFr
@@ -2731,8 +2731,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Coller une URL HTTPS manuellement'
-                                    : 'Paste an HTTPS URL manually'}
+                                    ? 'Coller une URL'
+                                    : 'Paste an URL'}
                                 </p>
                               </div>
                               {imageSourceMode === 'direct' && (
@@ -2752,7 +2752,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                         >
                           <Link2 className="w-3.5 h-3.5 text-[#a3ab72]" aria-hidden="true" />
                           <span>
-                            {isFr ? "URL HTTPS directe de l'image" : 'Direct HTTPS image URL'}
+                            {isFr ? "URL de l'image" : 'Image URL'}
                           </span>
                         </label>
                         <input
@@ -2829,8 +2829,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                   ? `Envoi dans #log-logoto (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} Mo)`
                                   : `Uploads to #log-logoto (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} MB)`
                                 : isFr
-                                  ? `Hébergement via service tiers (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} Mo)`
-                                  : `Third-party upload (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} MB)`}
+                                  ? `Hébergement sur nos serveurs (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} Mo)`
+                                  : `Host on ours servers (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} MB)`}
                             </p>
                           </div>
                         </div>
@@ -2881,7 +2881,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                   }}
                                   className="inline-flex items-center h-7 px-2.5 rounded bg-[#2b2d31] hover:bg-[#313338] border border-white/15 text-[11px] font-semibold text-[#F2F3F5] cursor-pointer whitespace-nowrap"
                                 >
-                                  {isFr ? 'Passer à Discord (#log-logoto)' : 'Switch to Discord (#log-logoto)'}
+                                  {isFr ? 'Passer à Discord' : 'Switch to Discord'}
                                 </button>
                               )}
                           </div>
@@ -3106,7 +3106,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0b232]/15 text-[#f0b232] text-[11px] font-medium">
                                 <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                                 <span>
-                                  {isFr ? 'En attente Discord' : 'Queued for Discord'}
+                                  {isFr ? 'En attente pour Discord' : 'Queued for Discord'}
                                   {formatSyncAtHint(ev.syncAt, isFr)
                                     ? ` · ${formatSyncAtHint(ev.syncAt, isFr)}`
                                     : ''}
@@ -3127,15 +3127,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
                               <p className="text-xs text-[#b9bbbe] truncate">
                                 {ev.imageSource === 'lixiod'
                                   ? isFr
-                                    ? 'Image hébergée'
-                                    : 'Hosted image'
+                                    ? 'Image'
+                                    : 'Image'
                                   : ev.imageSource === 'discord'
                                     ? isFr
-                                      ? 'Image hébergée (Discord)'
-                                      : 'Hosted image (Discord)'
+                                      ? 'Image (Discord)'
+                                      : 'Image (Discord)'
                                     : isFr
-                                      ? 'Lien HTTPS configuré'
-                                      : 'HTTPS link configured'}
+                                      ? 'Image (Lien)'
+                                      : 'Image (Link)'}
                               </p>
                             )}
                           </div>
@@ -3279,15 +3279,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 <span className="block truncate text-xs text-[#b9bbbe]">
                                   {ev.imageSource === 'lixiod'
                                     ? isFr
-                                      ? 'Image hébergée'
-                                      : 'Hosted image'
+                                      ? 'Image'
+                                      : 'Image'
                                     : ev.imageSource === 'discord'
                                       ? isFr
-                                        ? 'Image hébergée (Discord)'
-                                        : 'Hosted image (Discord)'
+                                        ? 'Image (Discord)'
+                                        : 'Image (Discord)'
                                       : isFr
-                                        ? 'Lien HTTPS configuré'
-                                        : 'HTTPS link configured'}
+                                        ? 'Image (Lien)'
+                                        : 'Image (Link)'}
                                 </span>
                               )}
                             </td>
