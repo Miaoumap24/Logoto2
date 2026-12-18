@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.1] - 2026-12-18 (Patch)
+
+- Retrait de la permission Administrator des liens d'invitation du bot (805325872)
+
 ## [2.4.0] - 2026-12-10 (Mineur)
 
 - Refonte upload dashboard avec sous-menu, masquage des liens, suppression Lixiod et upload depuis /settings
