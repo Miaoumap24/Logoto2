@@ -2674,12 +2674,12 @@ export function DashboardView({ locale }: DashboardViewProps) {
                             >
                               <div className="min-w-0">
                                 <p className="text-xs font-semibold text-[#F2F3F5]">
-                                  {isFr ? 'Service tiers (par défaut)' : 'Third-party host (default)'}
+                                  {isFr ? 'Nos serveurs (par défaut)' : 'Ours servers (default)'}
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Envoi sécurisé sans afficher de lien'
-                                    : 'Secure upload without showing the URL'}
+                                    ? 'Envoi sécurisé sur nos serveurs'
+                                    : 'Secure upload on ours servers'}
                                 </p>
                               </div>
                               {imageSourceMode === 'thirdparty' && (
@@ -3127,8 +3127,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                               <p className="text-xs text-[#b9bbbe] truncate">
                                 {ev.imageSource === 'lixiod'
                                   ? isFr
-                                    ? 'Image hébergée (Lixiod)'
-                                    : 'Hosted image (Lixiod)'
+                                    ? 'Image hébergée'
+                                    : 'Hosted image'
                                   : ev.imageSource === 'discord'
                                     ? isFr
                                       ? 'Image hébergée (Discord)'
@@ -3152,7 +3152,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                   className="w-4 h-4 accent-[#f04747] cursor-pointer"
                                 />
                                 <span>
-                                  {isFr ? 'Supprimer aussi l’image sur Lixiod' : 'Also delete image from Lixiod'}
+                                  {isFr ? 'Supprimer l’image' : 'Delete image'}
                                 </span>
                               </label>
                             )}
@@ -3279,8 +3279,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 <span className="block truncate text-xs text-[#b9bbbe]">
                                   {ev.imageSource === 'lixiod'
                                     ? isFr
-                                      ? 'Image hébergée (Lixiod)'
-                                      : 'Hosted image (Lixiod)'
+                                      ? 'Image hébergée'
+                                      : 'Hosted image'
                                     : ev.imageSource === 'discord'
                                       ? isFr
                                         ? 'Image hébergée (Discord)'
@@ -3322,7 +3322,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                         className="w-3.5 h-3.5 accent-[#f04747] cursor-pointer"
                                       />
                                       <span>
-                                        {isFr ? 'Supprimer sur Lixiod' : 'Delete from Lixiod'}
+                                        {isFr ? 'Supprimer' : 'Delete'}
                                       </span>
                                     </label>
                                   )}
