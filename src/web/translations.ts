@@ -32,11 +32,11 @@ export const UI_COPY = {
       addBot: 'Ajouter le bot',
     },
     hero: {
-      kicker: 'Bot Discord v2 · Sans base de données',
+      kicker: 'Bot Discord',
       titleLine1: "Automatisez l'identité visuelle",
       titleLine2: 'de votre serveur Discord',
       subtitle:
-        "Programmez à l'avance le logo, le nom, la bannière et l'image d'invitation de votre serveur. Exécution automatique à minuit selon votre fuseau horaire.",
+        "Programmez à l'avance le logo, le nom, la bannière et l'image d'invitation de votre serveur.",
       primaryCta: 'Ajouter à Discord',
       secondaryCta: 'Ouvrir le Dashboard',
       docsLink: 'Lire la documentation',
