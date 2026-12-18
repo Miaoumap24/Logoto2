@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.2] - 2026-12-18 (Patch)
+
+- Ajout de .bun-version (1.4.5) pour le déploiement Render avec bun.lock v2
+
 ## [2.4.1] - 2026-12-18 (Patch)
 
 - Retrait de la permission Administrator des liens d'invitation du bot (805325872)
