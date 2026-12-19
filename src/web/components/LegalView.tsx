@@ -54,7 +54,7 @@ export function LegalView({ locale, onSelectSection }: LegalViewProps) {
           <section id="tos" className="space-y-5 scroll-mt-24">
             <div className="space-y-1.5">
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                {isFr ? "Conditions Générales d'Utilisation (CGU)" : 'Terms of Service (ToS)'}
+                {isFr ? "Conditions générales d'utilisation (CGU)" : 'Terms of Service (ToS)'}
               </h1>
               <p className="text-xs text-[#b9bbbe] tabular-nums">
                 {isFr ? 'Dernière mise à jour : 11/07/2026' : 'Last updated: 2026-07-11'}
@@ -63,76 +63,76 @@ export function LegalView({ locale, onSelectSection }: LegalViewProps) {
 
             <div className="space-y-4 text-[15px] text-[#b9bbbe] leading-relaxed">
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#a3ab72] pt-2 pb-1.5 border-b border-white/[0.08]">
-                {isFr ? '1. Acceptation des Conditions' : '1. Acceptance of Terms'}
+                {isFr ? '1. Acceptation des conditions' : '1. Acceptance of Terms'}
               </h2>
               <p>
                 {isFr
-                  ? "Bienvenue sur Logoto, un service fourni par un développeur indépendant, Galaxie_S9. En ajoutant et en utilisant le bot Logoto sur votre serveur Discord, vous acceptez d'être lié par les présentes Conditions Générales d'Utilisation (CGU)."
-                  : 'Welcome to Logoto, a service provided by an independent developer, Galaxie_S9. By adding and using Logoto on your Discord server, you agree to be bound by these Terms of Service.'}
+                  ? "Logoto est un service fourni par un développeur indépendant, Galaxie_S9. En ajoutant Logoto à votre serveur Discord et en l'utilisant, vous acceptez les présentes conditions générales d'utilisation (CGU)."
+                  : 'Logoto is a service provided by an independent developer, Galaxie_S9. By adding Logoto to your Discord server and using it, you agree to these Terms of Service.'}
               </p>
 
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#a3ab72] pt-2 pb-1.5 border-b border-white/[0.08]">
-                {isFr ? '2. Description du Service' : '2. Description of Service'}
+                {isFr ? '2. Description du service' : '2. Description of Service'}
               </h2>
               <p>
                 {isFr
-                  ? "Logoto est un bot Discord conçu pour l'automatisation. Son rôle principal est de permettre aux administrateurs de serveurs de changer automatiquement le logo, la bannière, l'image d'invitation et le nom de leur serveur Discord à des dates planifiées via /setup et /settings."
-                  : 'Logoto is a Discord bot designed for automation. Its primary role is to let server administrators automatically update their server icon, banner, invite splash, and name on scheduled dates using /setup and /settings.'}
+                  ? "Logoto est un bot Discord qui permet aux administrateurs de modifier automatiquement le logo, la bannière, le fond d'invitation et le nom de leur serveur à des dates programmées, à l'aide des commandes /setup et /settings."
+                  : 'Logoto is a Discord bot that lets server administrators automatically change their server\'s icon, banner, invite splash and name on scheduled dates, using the /setup and /settings commands.'}
               </p>
 
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#a3ab72] pt-2 pb-1.5 border-b border-white/[0.08]">
-                {isFr ? "3. Engagements de l'Utilisateur" : '3. User Responsibilities'}
+                {isFr ? "3. Obligations de l'utilisateur" : '3. User obligations'}
               </h2>
               <ol className="list-decimal pl-5 space-y-2.5">
                 <li>
                   <strong className="text-[#F2F3F5]">
-                    {isFr ? 'Conformité à Discord :' : 'Discord Compliance:'}
+                    {isFr ? 'Respect des règles de Discord :' : 'Discord Compliance:'}
                   </strong>{' '}
-                  {isFr ? "L'utilisation doit être conforme aux " : 'Usage must comply with '}
+                  {isFr ? "Vous devez respecter les " : 'You must comply with the '}
                   <a
                     href={EXTERNAL_LINKS.discordTerms}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#a3ab72] underline"
                   >
-                    {isFr ? "Conditions d'Utilisation de Discord" : 'Discord Terms of Service'}
+                    {isFr ? "Conditions d'utilisation de Discord" : 'Discord Terms of Service'}
                   </a>{' '}
-                  {isFr ? 'et aux ' : 'and '}
+                  {isFr ? 'et les ' : 'and '}
                   <a
                     href={EXTERNAL_LINKS.discordGuidelines}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#a3ab72] underline"
                   >
-                    {isFr ? 'Directives de la Communauté' : 'Community Guidelines'}
+                    {isFr ? 'Règles de la communauté' : 'Community Guidelines'}
                   </a>
                   .
                 </li>
                 <li>
                   <strong className="text-[#F2F3F5]">
-                    {isFr ? 'Autorisations :' : 'Permissions:'}
+                    {isFr ? 'Permissions :' : 'Permissions:'}
                   </strong>{' '}
                   {isFr
-                    ? 'Vous devez disposer des autorisations requises (Gérer le serveur) pour configurer Logoto.'
-                    : 'You must hold Manage Server permissions to configure Logoto.'}
+                    ? 'La configuration de Logoto nécessite la permission Gérer le serveur.'
+                    : 'Configuring Logoto requires the Manage Server permission.'}
                 </li>
                 <li>
                   <strong className="text-[#F2F3F5]">
                     {isFr ? 'Contenu :' : 'Content:'}
                   </strong>{' '}
                   {isFr
-                    ? "Il est interdit de planifier des visuels ou noms illégaux, offensants, haineux ou enfreignant les droits d'auteur."
-                    : 'Scheduling illegal, hateful, offensive, or copyright-infringing names or visuals is prohibited.'}
+                    ? "Il est interdit de programmer des visuels ou des noms illégaux, offensants, haineux ou portant atteinte à des droits d'auteur."
+                    : 'You may not schedule names or visuals that are illegal, hateful, offensive or that infringe copyright.'}
                 </li>
               </ol>
 
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#a3ab72] pt-2 pb-1.5 border-b border-white/[0.08]">
-                {isFr ? '4. Propriété Intellectuelle & Contact' : '4. Intellectual Property & Contact'}
+                {isFr ? '4. Propriété intellectuelle et contact' : '4. Intellectual property and contact'}
               </h2>
               <p>
                 {isFr
-                  ? 'Le code source de Logoto est distribué sous licence MIT sur '
-                  : 'Logoto source code is released under the MIT license on '}
+                  ? 'Le code source de Logoto est publié sous licence MIT sur '
+                  : 'The Logoto source code is published under the MIT license on '}
                 <a
                   href={EXTERNAL_LINKS.githubRepo}
                   target="_blank"
@@ -155,7 +155,7 @@ export function LegalView({ locale, onSelectSection }: LegalViewProps) {
           <section id="privacy" className="space-y-5 pt-10 border-t border-white/[0.08] scroll-mt-24">
             <div className="space-y-1.5">
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                {isFr ? 'Politique de Confidentialité' : 'Privacy Policy'}
+                {isFr ? 'Politique de confidentialité' : 'Privacy Policy'}
               </h1>
               <p className="text-xs text-[#b9bbbe] tabular-nums">
                 {isFr ? 'Dernière mise à jour : 11/07/2026' : 'Last updated: 2026-07-11'}
@@ -165,32 +165,32 @@ export function LegalView({ locale, onSelectSection }: LegalViewProps) {
             <div className="space-y-4 text-[15px] text-[#b9bbbe] leading-relaxed">
               <p>
                 {isFr
-                  ? 'Logoto fonctionne sans base de données externe et applique une stricte minimisation des données : toute votre configuration est stockée directement dans la catégorie privée Logoto de votre serveur Discord.'
-                  : 'Logoto operates with zero external database and strict data minimization: your scheduling configuration is stored directly inside your server’s private Logoto category on Discord.'}
+                  ? 'Logoto n\'utilise aucune base de données externe et limite les données collectées au strict nécessaire. Toute la configuration est enregistrée dans la catégorie privée Logoto de votre serveur Discord.'
+                  : 'Logoto does not use an external database and limits the data it handles to what is strictly necessary. All configuration is stored in the private Logoto category of your Discord server.'}
               </p>
 
               <div className="rounded-xl bg-[#2b2d31] border border-[#8c935d]/40 p-5 text-sm sm:text-[15px] text-[#F2F3F5]/90">
                 <strong className="text-[#a3ab72]">
-                  {isFr ? 'Logoto ne stocke PAS : ' : 'Logoto does NOT store: '}
+                  {isFr ? 'Logoto ne conserve pas : ' : 'Logoto does not store: '}
                 </strong>
                 {isFr
-                  ? 'les messages privés, le contenu des salons textuels de discussion, les adresses IP des utilisateurs, l’historique des membres ni aucune donnée personnelle sensible.'
-                  : 'direct messages, chat channel content, user IP addresses, member history, or any sensitive personal data.'}
+                  ? 'les messages privés, le contenu des salons de discussion, les adresses IP des utilisateurs, l\'historique des membres ni aucune donnée personnelle sensible.'
+                  : 'direct messages, the content of chat channels, users\' IP addresses, member history or any sensitive personal data.'}
               </div>
 
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#a3ab72] pt-2 pb-1.5 border-b border-white/[0.08]">
-                {isFr ? 'Données traitées & RGPD' : 'Processed Data & GDPR'}
+                {isFr ? 'Données traitées et RGPD' : 'Data processed and GDPR'}
               </h2>
               <ul className="list-disc pl-5 space-y-2.5">
                 <li>
                   {isFr
-                    ? 'Identifiants de serveur (Guild ID) et salons de la catégorie Logoto (fuseau horaire, langue, noms et URLs planifiés).'
-                    : 'Server IDs (Guild IDs) and Logoto category channels (timezone, language, scheduled names and URLs).'}
+                    ? 'Les identifiants de serveur (Guild ID) et les salons de la catégorie Logoto : fuseau horaire, langue, noms et liens programmés.'
+                    : 'Server IDs (Guild IDs) and the channels of the Logoto category: timezone, language, scheduled names and links.'}
                 </li>
                 <li>
                   {isFr
-                    ? 'Le retrait du bot ou la suppression de la catégorie Logoto supprime immédiatement les configurations associées. Contact RGPD : '
-                    : 'Removing the bot or deleting the Logoto category immediately removes associated configurations. GDPR contact: '}
+                    ? 'Si vous retirez le bot ou supprimez la catégorie Logoto, la configuration associée est supprimée immédiatement. Contact RGPD : '
+                    : 'If you remove the bot or delete the Logoto category, the associated configuration is deleted immediately. GDPR contact: '}
                   <a href={EXTERNAL_LINKS.contactEmail} className="text-[#a3ab72] underline">
                     galaxies9@duck.com
                   </a>

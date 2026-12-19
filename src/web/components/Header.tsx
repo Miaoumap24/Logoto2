@@ -58,7 +58,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
   return (
     <header className="w-full bg-[#23252a]/95 backdrop-blur-md border-b border-white/[0.08] sticky top-0 z-40">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Clean single-element Brand Lockup */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
@@ -75,7 +74,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
           </span>
         </button>
 
-        {/* Zone 2: Navigation links + Language Dropdown Menu */}
         <nav
           aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary navigation'}
           className="hidden md:flex items-center gap-7 text-sm font-semibold"
@@ -130,7 +128,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
             {copy.support}
           </a>
 
-          {/* Language Dropdown Menu */}
           <div ref={langMenuRef} className="relative">
             <button
               type="button"
@@ -179,7 +176,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
           </div>
         </nav>
 
-        {/* Zone 3: Dashboard Primary CTA + Mobile menu trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -206,7 +202,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-white/[0.08] bg-[#2b2d31] px-4 py-4 space-y-2">
           <button
@@ -250,7 +245,6 @@ export function Header({ locale, route, inviteUrl, onLocaleChange, onNavigate }:
             {copy.support}
           </a>
 
-          {/* Language Dropdown inside Mobile Menu */}
           <div className="pt-2 border-t border-white/[0.08]">
             <label
               htmlFor="mobile-lang-select"

@@ -99,7 +99,7 @@ export async function reportAdminHealth(client: Client): Promise<void> {
     const guildCount = client.guilds.cache.size;
 
     await channel.send(
-      `🏓 Ping : ${ping} ms | Serveurs : ${guildCount} | Démarré : <t:${botStartedAtUnix}:R>`
+      `Ping : ${ping} ms | Serveurs : ${guildCount} | Démarré : <t:${botStartedAtUnix}:R>`
     );
   } catch (err) {
     console.warn('[Logoto] Could not send ping message to PING_CHANNEL_ID:', err);
@@ -428,7 +428,7 @@ export async function processDailyEvents(
           continue;
         }
 
-        // Skip re-queuing while an automatic trigger for this server is already waiting in the smart queue
+        // Skip re-queuing while an automatic trigger for this server is already queued
         if (hasPendingGuildVisual(guild.id)) {
           continue;
         }

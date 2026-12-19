@@ -81,9 +81,6 @@ function extFromMime(mime: string): string {
   }
 }
 
-/**
- * 1. OpenAI omni-moderation-latest (dedicated multimodal moderation endpoint, $0 / free)
- */
 async function moderateWithOmniModeration(
   buf: Buffer,
   mime: string,
@@ -171,9 +168,6 @@ async function moderateWithOmniModeration(
   }
 }
 
-/**
- * 2. Sightengine dedicated image moderation API (free tier: 2,000 ops/month)
- */
 async function moderateWithSightengine(
   buf: Buffer,
   mime: string,
@@ -273,9 +267,6 @@ async function moderateWithSightengine(
   }
 }
 
-/**
- * 3. Hugging Face free Inference API using dedicated Falconsai/nsfw_image_detection model
- */
 async function moderateWithHuggingFace(
   buf: Buffer,
   mime: string,
@@ -380,7 +371,6 @@ export async function moderateUploadedImage(
     return { status: 'unavailable', reason: 'not_configured' };
   }
 
-  // 1. OpenAI omni-moderation-latest (dedicated free moderation endpoint)
   if (openaiKey && Date.now() >= openaiBackoffUntil) {
     const omniRes = await moderateWithOmniModeration(buf, mime, openaiKey);
     if (omniRes.status === 'approved' || omniRes.status === 'rejected') {
@@ -394,7 +384,6 @@ export async function moderateUploadedImage(
     }
   }
 
-  // 2. Sightengine dedicated moderation API (free tier)
   if (hasSightengine && Date.now() >= sightengineBackoffUntil) {
     const seRes = await moderateWithSightengine(buf, mime, sightengineUser, sightengineSecret);
     if (seRes.status === 'approved' || seRes.status === 'rejected') {
@@ -408,7 +397,6 @@ export async function moderateUploadedImage(
     }
   }
 
-  // 3. Hugging Face Inference API (Falconsai/nsfw_image_detection, free tier)
   if (hfToken && Date.now() >= huggingfaceBackoffUntil) {
     const hfRes = await moderateWithHuggingFace(buf, mime, hfToken);
     if (hfRes.status === 'approved' || hfRes.status === 'rejected') {
@@ -457,7 +445,7 @@ export function formatModerationRejectionMessage(
 
   if (locale === 'en') {
     const detail = enTags.size > 0 ? `: ${Array.from(enTags).join(', ')}` : '';
-    return `Image rejected by automated moderation (inappropriate content detected${detail}).`;
+    return `Image rejected by automatic moderation (inappropriate content detected${detail}).`;
   }
 
   const detail = frTags.size > 0 ? ` : ${Array.from(frTags).join(', ')}` : '';

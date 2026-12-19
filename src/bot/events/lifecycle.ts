@@ -94,7 +94,7 @@ async function sendGuildLogMessage(client: Client, payload: { embeds: EmbedBuild
 
 export function registerLifecycleEvents(client: Client): void {
   client.once(Events.ClientReady, async (readyClient) => {
-    console.log(`${readyClient.user.tag} is alive!`);
+    console.log(`${readyClient.user.tag} is ready`);
 
     await sendAdminMessage(
       readyClient,
@@ -128,7 +128,7 @@ export function registerLifecycleEvents(client: Client): void {
       const createdUnix = Math.floor(guild.createdTimestamp / 1000);
       const joinEmbed = new EmbedBuilder()
         .setColor(0x57f287)
-        .setTitle(`🟢 Bot ajouté sur un serveur — ${guild.name}`)
+        .setTitle(`Bot ajouté : ${guild.name}`)
         .addFields(
           { name: 'Nom', value: guild.name || 'Inconnu', inline: true },
           { name: 'ID', value: `\`${guild.id}\``, inline: true },
@@ -225,7 +225,7 @@ export function registerLifecycleEvents(client: Client): void {
 
       const leaveEmbed = new EmbedBuilder()
         .setColor(0xed4245)
-        .setTitle(`🔴 Bot retiré d'un serveur — ${guild.name || 'Inconnu'}`)
+        .setTitle(`Bot retiré : ${guild.name || 'Inconnu'}`)
         .addFields(
           { name: 'Nom', value: guild.name || 'Inconnu', inline: true },
           { name: 'ID', value: `\`${guild.id}\``, inline: true },

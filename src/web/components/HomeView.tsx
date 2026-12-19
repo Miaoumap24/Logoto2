@@ -77,15 +77,11 @@ export function HomeView({
 
   return (
     <main className="w-full animate-fade-in-up">
-      {/* ===================================================================
-          HERO SECTION: 12-Col Asymmetric Split (Desktop) / Clean Stack (Mobile)
-         =================================================================== */}
       <section
         aria-labelledby="hero-title"
         className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Value Proposition & Primary Action */}
           <div className="lg:col-span-7 space-y-6 text-left">
             <h1
               id="hero-title"
@@ -100,7 +96,6 @@ export function HomeView({
               {copy.hero.subtitle}
             </p>
 
-            {/* Primary CTA + Secondary Workspace Link */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1">
               <a
                 href={inviteUrl}
@@ -130,7 +125,6 @@ export function HomeView({
               </button>
             </div>
 
-            {/* Quiet Unboxed Telemetry Strip */}
             <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#b9bbbe] tabular-nums">
               <div className="inline-flex items-center gap-2">
                 {isBotOnline ? (
@@ -149,10 +143,8 @@ export function HomeView({
             </div>
           </div>
 
-          {/* Right Column: Interactive Discord Identity Switcher Showcase */}
           <div className="lg:col-span-5">
             <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] overflow-hidden">
-              {/* Interactive Date Selector Header */}
               <div className="px-4 py-3.5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1e1f22]/60">
                 <div>
                   <p className="text-xs font-semibold text-[#F2F3F5]">{copy.preview.heading}</p>
@@ -186,7 +178,6 @@ export function HomeView({
                 </div>
               </div>
 
-              {/* Simulated Discord Server Banner + Icon */}
               <div className="relative aspect-video w-full bg-[#1e1f22] overflow-hidden">
                 <ResilientImage
                   src={previewBannerSrc}
@@ -203,7 +194,6 @@ export function HomeView({
                 </div>
               </div>
 
-              {/* Server Identity Row + #log-logoto Execution Preview */}
               <div className="px-5 pb-5 -mt-7 relative z-10 space-y-4">
                 <div className="flex items-end gap-3.5">
                   <div className="w-16 h-16 aspect-square rounded-2xl overflow-hidden border-4 border-[#2b2d31] bg-[#1e1f22] shrink-0">
@@ -224,7 +214,6 @@ export function HomeView({
                   </div>
                 </div>
 
-                {/* Simulated Log Entry */}
                 <div className="rounded-lg bg-[#1e1f22] border border-white/[0.06] px-3.5 py-2.5 flex items-start gap-2.5 text-xs">
                   <Hash className="w-3.5 h-3.5 text-[#a3ab72] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="min-w-0">
@@ -242,9 +231,6 @@ export function HomeView({
         </div>
       </section>
 
-      {/* ===================================================================
-          SECTION 2: ASYMMETRIC BENTO ARCHITECTURE GRID
-         =================================================================== */}
       <section
         aria-labelledby="bento-heading"
         className="border-t border-white/[0.08] bg-[#1e1f22]/55"
@@ -264,7 +250,6 @@ export function HomeView({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            {/* 01. Native Discord Storage (7 cols) */}
             <article className="lg:col-span-7 rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div className="space-y-2.5">
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
@@ -275,7 +260,6 @@ export function HomeView({
                 </p>
               </div>
 
-              {/* Clean Discord Category Hierarchy Visual */}
               <div className="rounded-lg bg-[#1e1f22] border border-white/[0.06] p-4 font-mono text-xs sm:text-[13px] space-y-2">
                 <div className="flex items-center gap-2 text-[#b9bbbe] font-semibold">
                   <Folder className="w-3.5 h-3.5 text-[#a3ab72] shrink-0" aria-hidden="true" />
@@ -310,7 +294,6 @@ export function HomeView({
               </div>
             </article>
 
-            {/* 02. Four Supported Asset Types (5 cols) */}
             <article className="lg:col-span-5 rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div className="space-y-2.5">
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
@@ -339,7 +322,6 @@ export function HomeView({
               </div>
             </article>
 
-            {/* 03. Timezones (5 cols) */}
             <article className="lg:col-span-5 rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div className="space-y-2.5">
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
@@ -370,7 +352,6 @@ export function HomeView({
               </div>
             </article>
 
-            {/* 04. Web Dashboard & .txt Backup (7 cols) */}
             <article className="lg:col-span-7 rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="space-y-2.5 max-w-xl">
@@ -403,9 +384,6 @@ b-21-6:https://raw.githubusercontent.com/.../summer.jpg`}
         </div>
       </section>
 
-      {/* ===================================================================
-          SECTION 3: THREE-STEP WORKFLOW
-         =================================================================== */}
       <section
         aria-labelledby="workflow-heading"
         className="border-t border-white/[0.08] max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 space-y-10"
@@ -431,9 +409,6 @@ b-21-6:https://raw.githubusercontent.com/.../summer.jpg`}
         </div>
       </section>
 
-      {/* ===================================================================
-          SECTION 4: CLOSING CONVERSION BAND
-         =================================================================== */}
       <section className="border-t border-white/[0.08] bg-[#2b2d31]/60">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
