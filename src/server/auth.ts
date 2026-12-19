@@ -298,7 +298,7 @@ export function requireDiscordAuth(req: AuthenticatedRequest, res: Response, nex
     const hasBearer = Boolean(req.headers.authorization?.startsWith('Bearer '));
     const hasCustomHeader = req.headers['x-requested-with'] === 'LogotoDashboard';
     if ((!hasBearer && !hasCustomHeader) || !hasTrustedOriginHeader(req)) {
-      res.status(403).json({ error: 'En-tête ou origine de sécurité invalide.' });
+      res.status(403).json({ error: 'Requête refusée : en-tête ou origine invalide.' });
       return;
     }
   }
@@ -405,7 +405,7 @@ export function registerDiscordAuthRoutes(
     }
 
     if (!code || !pending || pending.expiresAt <= Date.now()) {
-      res.status(400).send(`<!doctype html><html><body style="background:#36393f;color:#F2F3F5;font-family:sans-serif;padding:32px;"><p>Session OAuth expirée ou invalide. Veuillez réessayer.</p><script>if(!window.opener){setTimeout(function(){window.location.href=${safeDashboardUrlJson};},1500);}</script></body></html>`);
+      res.status(400).send(`<!doctype html><html><body style="background:#36393f;color:#F2F3F5;font-family:sans-serif;padding:32px;"><p>Session OAuth expirée ou invalide. Réessayez.</p><script>if(!window.opener){setTimeout(function(){window.location.href=${safeDashboardUrlJson};},1500);}</script></body></html>`);
       return;
     }
 
@@ -414,7 +414,7 @@ export function registerDiscordAuthRoutes(
     const clientSecret = process.env.CLIENT_SECRET?.trim() || '';
 
     if (!clientId || !clientSecret) {
-      res.status(500).send('Configuration OAuth serveur incomplète.');
+      res.status(500).send('Configuration OAuth du serveur incomplète.');
       return;
     }
 
@@ -474,7 +474,7 @@ export function registerDiscordAuthRoutes(
 
       res.status(200).send(`<!doctype html>
 <html lang="${targetLocale}">
-  <head><meta charset="utf-8"><title>Connexion Discord — Logoto</title></head>
+  <head><meta charset="utf-8"><title>Connexion Discord · Logoto</title></head>
   <body style="background:#36393f;color:#F2F3F5;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
     <p>Connexion réussie. Redirection en cours…</p>
     <script>
@@ -509,7 +509,7 @@ export function registerDiscordAuthRoutes(
 
     const hasCustomHeader = req.headers['x-requested-with'] === 'LogotoDashboard';
     if (!hasCustomHeader || !hasTrustedOriginHeader(req)) {
-      res.status(403).json({ error: 'En-tête ou origine de sécurité invalide.' });
+      res.status(403).json({ error: 'Requête refusée : en-tête ou origine invalide.' });
       return;
     }
 
@@ -557,7 +557,7 @@ export function registerDiscordAuthRoutes(
     const hasBearer = Boolean(req.headers.authorization?.startsWith('Bearer '));
     const hasCustomHeader = req.headers['x-requested-with'] === 'LogotoDashboard';
     if ((!hasBearer && !hasCustomHeader && req.headers.cookie) || !hasTrustedOriginHeader(req)) {
-      res.status(403).json({ error: 'En-tête ou origine de sécurité invalide.' });
+      res.status(403).json({ error: 'Requête refusée : en-tête ou origine invalide.' });
       return;
     }
     const session = extractSessionFromRequest(req);

@@ -158,14 +158,14 @@ async function resolveAuthorizedBotGuild(
   const allowed = session.guilds.some((g) => g.id === guildId);
   if (!allowed) {
     res.status(403).json({
-      error: 'Vous devez disposer des permissions Administrateur ou Gérer le serveur sur ce serveur.',
+      error: 'Vous devez avoir la permission Administrateur ou Gérer le serveur sur ce serveur.',
     });
     return null;
   }
 
   const client = getDiscordClient();
   if (!client || !client.isReady()) {
-    res.status(503).json({ error: 'Le bot Discord est actuellement hors ligne.' });
+    res.status(503).json({ error: 'Le bot est hors ligne.' });
     return null;
   }
 
@@ -173,7 +173,7 @@ async function resolveAuthorizedBotGuild(
     client.guilds.cache.get(guildId) ?? (await client.guilds.fetch(guildId).catch(() => null));
   if (!guild) {
     res.status(404).json({
-      error: "Logoto n'est pas présent sur ce serveur Discord.",
+      error: "Logoto n'a pas été ajouté à ce serveur Discord.",
       botMissing: true,
     });
     return null;
@@ -250,7 +250,6 @@ export function registerDashboardRoutes(
   app: Express,
   getDiscordClient: () => Client | null
 ): void {
-  // List all Discord guilds managed by the authenticated user
   app.get('/api/dashboard/guilds', requireDiscordAuth, asyncRoute(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     const session = req.discordSession!;
@@ -302,7 +301,6 @@ export function registerDashboardRoutes(
     });
   }));
 
-  // Get full /settings state for one guild
   app.get('/api/dashboard/guilds/:guildId', requireDiscordAuth, asyncRoute(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     const guild = await resolveAuthorizedBotGuild(req, res, getDiscordClient);
@@ -311,7 +309,6 @@ export function registerDashboardRoutes(
     res.json(await buildGuildDetailResponse(guild));
   }));
 
-  // Run /setup from the web dashboard
   app.post('/api/dashboard/guilds/:guildId/setup', requireDiscordAuth, asyncRoute(async (req, res) => {
     const guild = await resolveAuthorizedBotGuild(req, res, getDiscordClient);
     if (!guild) return;
@@ -385,13 +382,12 @@ export function registerDashboardRoutes(
       res.status(500).json({
         error:
           rawLocale === 'en'
-            ? 'Failed to initialize Logoto on Discord. Please verify bot permissions and try again.'
-            : 'Impossible d’initialiser Logoto sur Discord. Vérifiez les permissions du bot et réessayez.',
+            ? 'Could not set up Logoto on Discord. Check the bot\'s permissions and try again.'
+            : 'Impossible de configurer Logoto sur Discord. Vérifiez les permissions du bot, puis réessayez.',
       });
     }
   }));
 
-  // Update timezone, language, and/or Logoto Restore role (/settings)
   app.patch('/api/dashboard/guilds/:guildId/config', requireDiscordAuth, asyncRoute(async (req, res) => {
     const guild = await resolveAuthorizedBotGuild(req, res, getDiscordClient);
     if (!guild) return;
@@ -510,13 +506,12 @@ export function registerDashboardRoutes(
       res.status(500).json({
         error:
           nextLocale === 'en'
-            ? 'Failed to update Discord configuration. Please check bot role hierarchy and permissions.'
-            : 'Échec de la mise à jour sur Discord. Vérifiez la hiérarchie des rôles et les permissions du bot.',
+            ? 'Could not update the Discord configuration. Check the bot\'s role hierarchy and permissions.'
+            : 'Impossible de mettre à jour la configuration sur Discord. Vérifiez la hiérarchie des rôles et les permissions du bot.',
       });
     }
   }));
 
-  // Create or overwrite scheduled event (/settings -> Créer un événement)
   app.post('/api/dashboard/guilds/:guildId/events', requireDiscordAuth, asyncRoute(async (req, res) => {
     const guild = await resolveAuthorizedBotGuild(req, res, getDiscordClient);
     if (!guild) return;
@@ -563,7 +558,6 @@ export function registerDashboardRoutes(
     });
   }));
 
-  // Edit event value or date/type (/settings -> Modifier / Supprimer)
   app.patch(
     '/api/dashboard/guilds/:guildId/events/:channelId',
     requireDiscordAuth,
@@ -649,7 +643,6 @@ export function registerDashboardRoutes(
     })
   );
 
-  // Delete event channel (/settings -> Supprimer), optionally deleting hosted Lixiod image
   app.delete(
     '/api/dashboard/guilds/:guildId/events/:channelId',
     requireDiscordAuth,
@@ -709,7 +702,6 @@ export function registerDashboardRoutes(
     })
   );
 
-  // Delete a Lixiod-hosted image only (via DELETE https://data.lixiod.fr.eu.org/api/v1/files/...)
   app.delete(
     '/api/dashboard/guilds/:guildId/lixiod-image',
     requireDiscordAuth,
@@ -738,7 +730,7 @@ export function registerDashboardRoutes(
             error:
               reqLocale === 'en'
                 ? 'Image event not found.'
-                : 'Événement image introuvable.',
+                : 'Événement d\'image introuvable.',
           });
           return;
         }
@@ -749,8 +741,8 @@ export function registerDashboardRoutes(
             res.status(403).json({
               error:
                 reqLocale === 'en'
-                  ? 'You are not allowed to delete this image.'
-                  : "Vous n'êtes pas autorisé à supprimer cette image.",
+                  ? 'You do not have permission to delete this image.'
+                  : "Vous n'avez pas l'autorisation de supprimer cette image.",
             });
             return;
           }
@@ -766,8 +758,8 @@ export function registerDashboardRoutes(
           res.status(403).json({
             error:
               reqLocale === 'en'
-                ? 'You are not allowed to delete this image.'
-                : "Vous n'êtes pas autorisé à supprimer cette image.",
+                ? 'You do not have permission to delete this image.'
+                : "Vous n'avez pas l'autorisation de supprimer cette image.",
           });
           return;
         }
@@ -834,7 +826,6 @@ export function registerDashboardRoutes(
     })
   );
 
-  // Export .txt (/settings -> Exporter)
   app.get(
     '/api/dashboard/guilds/:guildId/export',
     requireDiscordAuth,
@@ -877,7 +868,6 @@ export function registerDashboardRoutes(
     })
   );
 
-  // Import .txt (/settings -> Importer)
   app.post(
     '/api/dashboard/guilds/:guildId/import',
     requireDiscordAuth,
@@ -917,14 +907,13 @@ export function registerDashboardRoutes(
     })
   );
 
-  // Direct image upload (to Discord #log-logoto or free third-party host)
   const MAX_UPLOAD_BYTES = MAX_IMAGE_UPLOAD_BYTES;
   const rawImageParser = express.raw({
     type: '*/*',
     limit: MAX_UPLOAD_BYTES,
   });
 
-  // Anti-spam protection for third-party hosts (Lixiod / ImgBB / Freeimage / Imgur / sxcu.net / Catbox) and Discord uploads
+  // Anti-spam protection for uploads
   type UploadProvider = 'thirdparty' | 'discord';
   const UPLOAD_LIMITS: Record<
     UploadProvider,
@@ -1087,18 +1076,17 @@ export function registerDashboardRoutes(
     if (locale === 'en') {
       if (reason === 'inflight') return 'Another upload is already in progress.';
       if (reason === 'global') {
-        return `Free host upload quota temporarily reached. Please wait ${retryAfterSeconds}s or upload to Discord.`;
+        return `Upload quota of the free host reached. Wait ${retryAfterSeconds}s or upload to Discord.`;
       }
-      return `Upload limit reached to prevent spam. Please wait ${retryAfterSeconds}s before trying again.`;
+      return `Upload limit reached. Wait ${retryAfterSeconds}s before trying again.`;
     }
     if (reason === 'inflight') return 'Un envoi est déjà en cours. Patientez un instant.';
     if (reason === 'global') {
       return `Quota temporaire de l'hébergeur externe atteint. Patientez ${retryAfterSeconds} s ou utilisez Discord (#log-logoto).`;
     }
-    return `Limite anti-spam atteinte. Veuillez patienter ${retryAfterSeconds} s avant d'envoyer une autre image.`;
+    return `Limite d'envois atteinte. Patientez ${retryAfterSeconds} s avant d'envoyer une autre image.`;
   }
 
-  // Upload helpers (detectImageMagic, uploadToThirdPartyHost, dedupe cache) live in ./imageUploadService.ts
 
   function uploadRateLimitMiddleware(
     req: AuthenticatedRequest,
@@ -1176,7 +1164,7 @@ export function registerDashboardRoutes(
       const reqLocale = req.query.locale === 'en' ? 'en' : 'fr';
       const userKey = `${session.user.id}:${provider}`;
 
-      // Re-check just before acquiring in-flight lock to block parallel race requests
+      // Re-check before taking the in-flight lock to block parallel requests
       const recheck = checkUploadRateLimit(session.user.id, provider);
       if (!recheck.allowed) {
         res.setHeader('Retry-After', String(recheck.retryAfterSeconds));
@@ -1218,7 +1206,7 @@ export function registerDashboardRoutes(
           return;
         }
 
-        // Pre-validate Discord target & permissions before invoking image moderation API
+        // Validate the Discord target and permissions before calling the moderation API
         let resolvedLogChannel: Awaited<ReturnType<typeof getGuildConfig>>['logChannel'] = null;
         if (provider === 'discord') {
           const guildId = typeof req.query.guildId === 'string' ? req.query.guildId.trim() : '';
@@ -1237,14 +1225,14 @@ export function registerDashboardRoutes(
 
           const client = getDiscordClient();
           if (!client || !client.isReady()) {
-            res.status(503).json({ error: 'Le bot Discord est actuellement hors ligne.' });
+            res.status(503).json({ error: 'Le bot est hors ligne.' });
             return;
           }
 
           const guild =
             client.guilds.cache.get(guildId) ?? (await client.guilds.fetch(guildId).catch(() => null));
           if (!guild) {
-            res.status(404).json({ error: "Logoto n'est pas présent sur ce serveur." });
+            res.status(404).json({ error: "Logoto n'a pas été ajouté à ce serveur." });
             return;
           }
 
@@ -1253,7 +1241,7 @@ export function registerDashboardRoutes(
             if (channelRes.reason === 'no_log_channel') {
               res.status(400).json({
                 error:
-                  "Initialisez d'abord Logoto sur ce serveur (/setup) pour disposer du salon #log-logoto.",
+                  "Configurez d'abord Logoto sur ce serveur avec /setup pour créer le salon #log-logoto.",
               });
             } else {
               res.status(403).json({
@@ -1268,7 +1256,6 @@ export function registerDashboardRoutes(
 
         const imageHash = createHash('sha256').update(buf).digest('hex');
 
-        // Automated free image moderation (OpenAI omni-moderation-latest / Sightengine / Hugging Face)
         const moderation = await moderateUploadedImage(buf, detected.mime, imageHash);
         if (moderation.status === 'rejected') {
           if (!moderation.cached) {
@@ -1287,8 +1274,8 @@ export function registerDashboardRoutes(
             code: 'IMAGE_MODERATION_UNAVAILABLE',
             error:
               reqLocale === 'en'
-                ? 'Automated image moderation is temporarily unavailable. Please try again later or paste an HTTPS link.'
-                : "La modération automatique des images est momentanément indisponible. Réessayez plus tard ou collez un lien HTTPS.",
+                ? 'Automatic image moderation is temporarily unavailable. Try again later or paste an HTTPS link.'
+                : "La modération automatique des images est temporairement indisponible. Réessayez plus tard ou collez un lien HTTPS.",
           });
           return;
         }
@@ -1324,7 +1311,7 @@ export function registerDashboardRoutes(
           return;
         }
 
-        // SHA-256 deduplication avoids re-uploading identical files to Lixiod/ImgBB/sxcu.net
+        // SHA-256 dedup avoids re-uploading identical files
         const cached = getCachedThirdPartyUpload(imageHash);
         if (cached) {
           const isLixiod = cached.hostName === 'Lixiod' || isLixiodImageUrl(cached.url);
@@ -1373,8 +1360,8 @@ export function registerDashboardRoutes(
             retryAfterSeconds: retryWaitSec,
             error:
               reqLocale === 'en'
-                ? 'Third-party image host is temporarily unavailable. You can use Discord (#log-logoto) instead.'
-                : "L'hébergeur tiers est momentanément indisponible. Vous pouvez utiliser l'envoi vers Discord (#log-logoto).",
+                ? 'The third-party image host is temporarily unavailable. You can upload to Discord (#log-logoto) instead.'
+                : "L'hébergeur d'images tiers est temporairement indisponible. Vous pouvez utiliser Discord (#log-logoto).",
           });
         }
       } finally {

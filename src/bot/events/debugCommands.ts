@@ -54,12 +54,12 @@ function buildOwnerHomePayload(client: Client, page = 0) {
 
   const embed = new EmbedBuilder()
     .setColor(PRIMARY_COLOR)
-    .setTitle(`👑 Panel Propriétaire — ${botTag}`)
+    .setTitle(`Panneau propriétaire · ${botTag}`)
     .setDescription(
-      'Gérez vos serveurs, lancez des exécutions forcées, inspectez les diagnostics, listez les salons, envoyez des messages ou créez des invitations.'
+      'Gérez vos serveurs, forcez une exécution, consultez les diagnostics, listez les salons, envoyez des messages ou créez des invitations.'
     )
     .addFields(
-      { name: 'Statut', value: `🟢 En ligne (${ping} ms)`, inline: true },
+      { name: 'Statut', value: `En ligne (${ping} ms)`, inline: true },
       { name: 'Serveurs', value: `${guilds.length}`, inline: true },
       { name: 'Membres totaux', value: `${totalMembers}`, inline: true },
       { name: 'Démarré', value: `<t:${botStartedAtUnix}:R>`, inline: true }
@@ -143,7 +143,7 @@ async function buildOwnerGuildPayload(guild: Guild) {
 
   const embed = new EmbedBuilder()
     .setColor(PRIMARY_COLOR)
-    .setTitle(`🛠️ Serveur — ${guild.name}`)
+    .setTitle(`Serveur · ${guild.name}`)
     .addFields(
       { name: 'ID', value: `\`${guild.id}\``, inline: true },
       { name: 'Propriétaire', value: guild.ownerId ? `<@${guild.ownerId}> (\`${guild.ownerId}\`)` : 'Inconnu', inline: true },
@@ -234,7 +234,7 @@ function buildGuildChannelsPayload(guild: Guild, page = 0) {
 
   const embed = new EmbedBuilder()
     .setColor(PRIMARY_COLOR)
-    .setTitle(`📋 Salons de ${guild.name} (${sorted.length})`)
+    .setTitle(`Salons de ${guild.name} (${sorted.length})`)
     .setDescription(lines.join('\n').slice(0, 4000) || 'Aucun salon')
     .setFooter({ text: `Page ${safePage + 1}/${totalPages}` })
     .setTimestamp();
@@ -278,7 +278,7 @@ async function buildGuildEventsPayload(guild: Guild, page = 0) {
 
   const embed = new EmbedBuilder()
     .setColor(PRIMARY_COLOR)
-    .setTitle(`📅 Événements de ${guild.name} (${events.length})`)
+    .setTitle(`Événements de ${guild.name} (${events.length})`)
     .setDescription(lines.join('\n').slice(0, 4000) || 'Aucun événement configuré')
     .setFooter({ text: `Page ${safePage + 1}/${totalPages}` })
     .setTimestamp();
@@ -333,11 +333,11 @@ function buildGuildSayPickerPayload(guild: Guild, page = 0) {
 
   const embed = new EmbedBuilder()
     .setColor(PRIMARY_COLOR)
-    .setTitle(`💬 Envoyer un message — ${guild.name}`)
+    .setTitle(`Envoyer un message · ${guild.name}`)
     .setDescription(
       slice.length > 0
-        ? 'Choisissez un salon dans le menu ci-dessous ou saisissez manuellement un ID de salon.'
-        : 'Aucun salon accessible trouvé dans le cache. Utilisez la saisie manuelle par ID.'
+        ? 'Choisissez un salon dans le menu ou saisissez son identifiant.'
+        : 'Aucun salon accessible dans le cache. Saisissez l\'identifiant du salon.'
     )
     .setTimestamp();
 
@@ -379,7 +379,7 @@ function buildGuildSayPickerPayload(guild: Guild, page = 0) {
   btnRow.addComponents(
     new ButtonBuilder()
       .setCustomId(`owner:say_manual_btn:${guild.id}`)
-      .setLabel('Saisir un ID de salon')
+      .setLabel('Saisir un identifiant de salon')
       .setEmoji('🆔')
       .setStyle(ButtonStyle.Primary),
     new ButtonBuilder()
@@ -411,7 +411,7 @@ export async function sendOwnerPanelDM(client: Client): Promise<void> {
     const owner = await client.users.fetch(ownerId);
     await owner.send(buildOwnerHomePayload(client, 0));
   } catch (err) {
-    console.warn('[Logoto] Impossible d’envoyer le panel propriétaire en MP:', err);
+    console.warn('[Logoto] Impossible d\'envoyer le panneau propriétaire en message privé:', err);
   }
 }
 
@@ -419,7 +419,7 @@ export function registerDebugCommands(client: Client): void {
   client.on(Events.MessageCreate, async (message) => {
     try {
       if (message.author.bot) return;
-      if (message.guild) return; // DM only — no prefix commands in servers
+      if (message.guild) return; // DM only; no prefix commands in servers
 
       const ownerId = getOwnerId();
       if (!ownerId || message.author.id !== ownerId) return;
@@ -439,7 +439,7 @@ export async function handleOwnerPanelInteraction(
   const ownerId = getOwnerId();
   if (!ownerId || interaction.user.id !== ownerId) {
     await interaction.reply({
-      content: 'Accès refusé. Ce panel est réservé au propriétaire du bot.',
+      content: 'Accès refusé. Ce panneau est réservé au propriétaire du bot.',
       flags: MessageFlags.Ephemeral,
     });
     return true;
@@ -471,12 +471,12 @@ export async function handleOwnerPanelInteraction(
       if (result.deferredGuilds > 0) {
         const unix = result.nextSyncAt ? Math.floor(result.nextSyncAt / 1000) : null;
         lines.push(
-          `**File d'attente anti-spam** : \`${result.deferredGuilds}\` serveur(s)${unix ? ` (<t:${unix}:R>)` : ''}`
+          `**En file d'attente (limites Discord)** : \`${result.deferredGuilds}\` serveur(s)${unix ? ` (<t:${unix}:R>)` : ''}`
         );
       }
       const embed = new EmbedBuilder()
         .setColor(PRIMARY_COLOR)
-        .setTitle('⚡ Exécution forcée terminée (tous les serveurs)')
+        .setTitle('Exécution forcée terminée (tous les serveurs)')
         .setDescription(lines.join('\n'))
         .setTimestamp();
       await interaction.editReply({
@@ -514,12 +514,12 @@ export async function handleOwnerPanelInteraction(
       if (result.deferredGuilds > 0) {
         const unix = result.nextSyncAt ? Math.floor(result.nextSyncAt / 1000) : null;
         lines.push(
-          `**File d'attente intelligente (anti-spam)** : en attente${unix ? ` (<t:${unix}:R>)` : ''}`
+          `**Limites Discord** : en file d'attente${unix ? ` (<t:${unix}:R>)` : ''}`
         );
       }
       const embed = new EmbedBuilder()
         .setColor(PRIMARY_COLOR)
-        .setTitle(`⚡ Exécution forcée — ${guild.name}`)
+        .setTitle(`Exécution forcée · ${guild.name}`)
         .setDescription(lines.join('\n'))
         .setTimestamp();
       await interaction.editReply({
@@ -612,7 +612,7 @@ export async function handleOwnerPanelInteraction(
       if (!inviteChannel || inviteChannel.type !== ChannelType.GuildText) {
         const errEmbed = new EmbedBuilder()
           .setColor(0xed4245)
-          .setTitle(`🔗 Invitation — ${guild.name}`)
+          .setTitle(`Invitation · ${guild.name}`)
           .setDescription('Aucun salon disponible avec la permission `Créer une invitation`.')
           .setTimestamp();
         await interaction.update({
@@ -633,7 +633,7 @@ export async function handleOwnerPanelInteraction(
 
         const okEmbed = new EmbedBuilder()
           .setColor(PRIMARY_COLOR)
-          .setTitle(`🔗 Invitation permanente — ${guild.name}`)
+          .setTitle(`Invitation permanente · ${guild.name}`)
           .setDescription(`Salon : <#${inviteChannel.id}> (\`${inviteChannel.name}\`)\nLien : ${invite.url}`)
           .setTimestamp();
         await interaction.editReply({
@@ -643,7 +643,7 @@ export async function handleOwnerPanelInteraction(
       } catch (err) {
         const errEmbed = new EmbedBuilder()
           .setColor(0xed4245)
-          .setTitle(`🔗 Erreur d'invitation — ${guild.name}`)
+          .setTitle(`Erreur d'invitation · ${guild.name}`)
           .setDescription(`Impossible de créer l'invitation : \`${err instanceof Error ? err.message : String(err)}\``)
           .setTimestamp();
         await interaction.editReply({
@@ -711,13 +711,13 @@ export async function handleOwnerPanelInteraction(
           throw new Error('Salon introuvable ou non textuel.');
         }
         if (guildId && 'guildId' in fetched && fetched.guildId !== guildId) {
-          throw new Error('Ce salon n’appartient pas au serveur sélectionné.');
+          throw new Error('Ce salon n\'appartient pas au serveur sélectionné.');
         }
         await fetched.send(text);
 
         const okEmbed = new EmbedBuilder()
           .setColor(PRIMARY_COLOR)
-          .setTitle('💬 Message envoyé')
+          .setTitle('Message envoyé')
           .setDescription(`Le message a été envoyé dans <#${fetched.id}> (\`${fetched.id}\`).`)
           .setTimestamp();
 
@@ -728,7 +728,7 @@ export async function handleOwnerPanelInteraction(
       } catch (err) {
         const errEmbed = new EmbedBuilder()
           .setColor(0xed4245)
-          .setTitle('💬 Échec de l’envoi')
+          .setTitle('Échec de l\'envoi')
           .setDescription(`Impossible d'envoyer le message : \`${err instanceof Error ? err.message : String(err)}\``)
           .setTimestamp();
 

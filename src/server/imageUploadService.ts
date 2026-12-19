@@ -189,7 +189,6 @@ export async function uploadToThirdPartyHost(
 ): Promise<{ url: string; hostName: string }> {
   const failures: string[] = [];
 
-  // 1. Lixiod (data.lixiod.fr.eu.org, if LIXIOD_API_KEY is configured)
   const lixiodKey = getLixiodApiKey();
   if (lixiodKey) {
     if (Date.now() >= lixiodBackoffUntil) {
@@ -207,7 +206,6 @@ export async function uploadToThirdPartyHost(
     }
   }
 
-  // 2. ImgBB (if IMGBB_API_KEY is configured)
   const imgbbKey = normalizeEnvSecret(process.env.IMGBB_API_KEY);
   if (imgbbKey && Date.now() >= imgbbBackoffUntil) {
     try {
@@ -267,7 +265,6 @@ export async function uploadToThirdPartyHost(
     }
   }
 
-  // 3. Freeimage.host (if FREEIMAGE_API_KEY is configured)
   const freeimageKey = normalizeEnvSecret(process.env.FREEIMAGE_API_KEY);
   if (freeimageKey) {
     try {
@@ -298,7 +295,6 @@ export async function uploadToThirdPartyHost(
     }
   }
 
-  // 4. Imgur (if IMGUR_CLIENT_ID is configured)
   const imgurClientId = normalizeEnvSecret(process.env.IMGUR_CLIENT_ID);
   if (imgurClientId) {
     try {
@@ -327,7 +323,7 @@ export async function uploadToThirdPartyHost(
     }
   }
 
-  // 5. sxcu.net (free, permanent, no API key required; respects 4/min rate limit)
+  // sxcu.net: no API key required, limited to 4 requests/min
   if (Date.now() >= sxcuBackoffUntil) {
     try {
       const sxcuForm = new FormData();
@@ -372,7 +368,6 @@ export async function uploadToThirdPartyHost(
     failures.push('sxcu:backoff');
   }
 
-  // 6. Catbox.moe fallback
   try {
     const form = new FormData();
     form.append('reqtype', 'fileupload');

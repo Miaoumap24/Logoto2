@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.5] - 2026-12-19 (Patch)
+
+- Réécriture des textes (site, bot, documentation, pages légales, messages d'erreur) et suppression des commentaires inutiles
+
 ## [2.4.4] - 2026-12-18 (Patch)
 
 - Résolution dist/ via import.meta.url, fallback port 10000 en production et gestion d'erreurs Discord au démarrage

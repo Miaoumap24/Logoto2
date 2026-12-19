@@ -3,7 +3,7 @@ import { InteractionContextType, SlashCommandBuilder } from 'discord.js';
 export const slashCommandDefinitions = [
   new SlashCommandBuilder()
     .setName('setup')
-    .setDescription('Configure Logoto on this server (language, timezone, channels)')
+    .setDescription('Set up Logoto on this server (language, timezone, channels)')
     .setDescriptionLocalizations({
       fr: 'Configurer Logoto sur ce serveur (langue, fuseau horaire, salons)',
     })
@@ -11,7 +11,7 @@ export const slashCommandDefinitions = [
 
   new SlashCommandBuilder()
     .setName('settings')
-    .setDescription('Manage Logoto timezone, language, and scheduled events')
+    .setDescription('Manage the timezone, language and scheduled events')
     .setDescriptionLocalizations({
       fr: 'Gérer le fuseau horaire, la langue et les événements programmés',
     })
@@ -19,22 +19,22 @@ export const slashCommandDefinitions = [
 
   new SlashCommandBuilder()
     .setName('ping')
-    .setDescription('Check Logoto WebSocket latency and status')
+    .setDescription('Show the bot\'s WebSocket latency and status')
     .setDescriptionLocalizations({
-      fr: 'Vérifier la latence WebSocket et le statut de Logoto',
+      fr: 'Afficher la latence WebSocket et l\'état du bot',
     }),
 
   new SlashCommandBuilder()
     .setName('help')
-    .setDescription('Show Logoto commands, event types, and timezone examples')
+    .setDescription('Show commands, event types and timezone examples')
     .setDescriptionLocalizations({
-      fr: "Afficher l'aide des commandes, types d'événements et fuseaux IANA",
+      fr: "Afficher les commandes, les types d'événements et des exemples de fuseaux horaires",
     }),
 
   new SlashCommandBuilder()
     .setName('about')
-    .setDescription('Show information, useful links, invite link, and uptime')
+    .setDescription('Show bot information, links, invite link and uptime')
     .setDescriptionLocalizations({
-      fr: 'Afficher les informations, liens utiles, invitation et temps de marche',
+      fr: 'Afficher les informations du bot, les liens, l\'invitation et l\'heure de démarrage',
     }),
 ].map((cmd) => cmd.toJSON());

@@ -74,7 +74,7 @@ export async function startDiscordBot(): Promise<Client | null> {
 
   if (!token) {
     console.warn(
-      '[Logoto] ALERTE: Variable d’environnement TOKEN manquante — le serveur Express reste actif sur GET / mais le bot Discord ne peut pas se connecter.'
+      '[Logoto] Warning: the TOKEN environment variable is missing. The Express server stays up on GET /, but the Discord bot cannot connect.'
     );
     return null;
   }
@@ -84,7 +84,7 @@ export async function startDiscordBot(): Promise<Client | null> {
       GatewayIntentBits.Guilds,
       GatewayIntentBits.GuildMessages,
       GatewayIntentBits.DirectMessages,
-      // Needed by settings:import MessageCollector to read .txt attachments in guild channels
+      // Required by the settings:import MessageCollector to read .txt attachments
       GatewayIntentBits.MessageContent,
     ],
     partials: [Partials.Channel],
@@ -168,15 +168,15 @@ export async function startDiscordBot(): Promise<Client | null> {
       console.error('[Logoto] Failed to register global slash commands:', err);
     }
   } else {
-    console.warn('[Logoto] ALERTE: CLIENT_ID manquant — enregistrement automatique des commandes slash ignoré.');
+    console.warn('[Logoto] Warning: CLIENT_ID is missing, so slash commands were not registered automatically.');
   }
 
   try {
-    console.log('[Logoto] Connecting to Discord gateway...');
+    console.log('[Logoto] Connecting to the Discord gateway...');
     await client.login(token);
     return client;
   } catch (err) {
-    console.error('[Logoto] ALERTE: Échec de connexion à Discord (vérifiez TOKEN) :', err);
+    console.error('[Logoto] Failed to connect to Discord (check TOKEN):', err);
     client.destroy();
     return null;
   }

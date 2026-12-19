@@ -197,7 +197,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  // Guilds & Selected Guild state (starts null so server selection is shown alone first)
   const [guildsLoading, setGuildsLoading] = useState(false);
   const [guilds, setGuilds] = useState<GuildSummary[]>([]);
   const [guildSearch, setGuildSearch] = useState('');
@@ -216,16 +215,13 @@ export function DashboardView({ locale }: DashboardViewProps) {
   const [botConfigFeedback, setBotConfigFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [bannerMsg, setBannerMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
-  // Setup wizard form (for unconfigured servers)
   const [setupLocale, setSetupLocale] = useState<WebLocale>(locale);
   const [setupTz, setSetupTz] = useState<string>('Europe/Paris');
   const [setupRestoreRole, setSetupRestoreRole] = useState<boolean>(false);
 
-  // Config editors (/settings)
   const [customTzInput, setCustomTzInput] = useState<string>('UTC');
   const [copiedTopic, setCopiedTopic] = useState(false);
 
-  // Event filters & CRUD form (defaulting to today's date)
   const initialToday = useMemo(() => getTodayDayMonth(), []);
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | EventCategory>('all');
@@ -238,7 +234,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  // Direct image upload state inside Create/Edit Event form
   const [imageSourceMode, setImageSourceMode] = useState<'thirdparty' | 'discord' | 'direct'>('thirdparty');
   const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
   const sourceMenuRef = useRef<HTMLDivElement | null>(null);
@@ -347,7 +342,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
         setBannerMsg({
           kind: 'err',
           text: isFr
-            ? 'Impossible de récupérer la liste de vos serveurs Discord.'
+            ? 'Impossible de charger la liste de vos serveurs Discord.'
             : 'Unable to load your Discord servers.',
         });
       } finally {
@@ -380,7 +375,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
           if (!errData.botMissing) {
             setBannerMsg({
               kind: 'err',
-              text: errData.error || (isFr ? 'Erreur lors du chargement du serveur.' : 'Failed to load server.'),
+              text: errData.error || (isFr ? 'Impossible de charger le serveur.' : 'Failed to load the server.'),
             });
           }
           return;
@@ -414,7 +409,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
         if (latestDetailReqRef.current !== reqSeq) return;
         setBannerMsg({
           kind: 'err',
-          text: isFr ? 'Erreur réseau lors du chargement du serveur.' : 'Network error loading server.',
+          text: isFr ? 'Erreur réseau lors du chargement du serveur.' : 'Network error while loading the server.',
         });
       } finally {
         if (latestDetailReqRef.current === reqSeq) {
@@ -425,7 +420,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
     [apiFetch, isFr]
   );
 
-  // Initial auth status check
   useEffect(() => {
     let active = true;
     const init = async () => {
@@ -460,7 +454,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
     };
   }, [locale]);
 
-  // Listen for OAuth popup completion
   useEffect(() => {
     const handleMessage = async (event: MessageEvent) => {
       const origin = event.origin;
@@ -511,7 +504,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
             }
           }
         } catch {
-          setAuthError(isFr ? 'Échec de validation de la session Discord.' : 'Failed to verify Discord session.');
+          setAuthError(isFr ? 'Échec de la validation de la session Discord.' : 'Failed to validate the Discord session.');
         }
       }
     };
@@ -568,7 +561,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
       );
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setAuthError(data.error || (isFr ? 'Authentification Discord indisponible.' : 'Discord Authentification unavailable.'));
+        setAuthError(data.error || (isFr ? 'Authentification Discord indisponible.' : 'Discord authentication unavailable.'));
         return;
       }
 
@@ -576,12 +569,12 @@ export function DashboardView({ locale }: DashboardViewProps) {
       if (!popup) {
         setAuthError(
           isFr
-            ? 'Popup bloquée par le navigateur. Autorisez les popups pour vous connecter avec Discord.'
-            : 'Popup blocked by browser. Please allow popups to sign in with Discord.'
+            ? 'Fenêtre bloquée par le navigateur. Autorisez les pop-ups pour vous connecter avec Discord.'
+            : 'Pop-up blocked by the browser. Allow pop-ups to sign in with Discord.'
         );
       }
     } catch {
-      setAuthError(isFr ? 'Impossible de démarrer la connexion Discord.' : 'Unable to start Discord login.');
+      setAuthError(isFr ? 'Impossible de lancer la connexion Discord.' : 'Unable to start the Discord login.');
     }
   };
 
@@ -644,8 +637,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setBannerMsg({
         kind: 'err',
         text: isFr
-          ? 'Erreur réseau ou délai dépassé lors de l’initialisation sur Discord. Réessayez.'
-          : 'Network error or timeout while initializing on Discord. Please try again.',
+          ? 'Erreur réseau ou délai dépassé pendant l\'initialisation sur Discord. Réessayez.'
+          : 'Network error or timeout while initializing on Discord. Try again.',
       });
     } finally {
       setActionBusy(false);
@@ -692,7 +685,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
       if (!res.ok || !data) {
         const errText =
           data?.error ||
-          (isFr ? 'Échec de la mise à jour sur Discord.' : 'Discord configuration update failed.');
+          (isFr ? 'Échec de la mise à jour sur Discord.' : 'Failed to update the Discord configuration.');
         setBannerMsg({ kind: 'err', text: errText });
         setBotConfigFeedback({ kind: 'err', text: errText });
         return;
@@ -718,8 +711,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
           setBannerMsg({
             kind: 'err',
             text: isFr
-              ? 'Rôle Logoto Restore attribué au bot, mais il manque encore des permissions sur Discord. Si Logoto Restore n’était pas activé avant de retirer le bot, ses anciens salons privés ne lui donnent pas encore accès : accordez-les manuellement dans Discord puis cliquez sur Actualiser.'
-              : 'Logoto Restore role was assigned to the bot, but permissions are still missing on Discord. If Logoto Restore was not enabled before removing the bot, old private channels will not grant access yet—grant them in Discord then click Refresh.',
+              ? 'Le rôle Logoto Restore a été attribué au bot, mais il manque encore des permissions sur Discord. Si Logoto Restore n\'était pas activé avant le retrait du bot, accordez manuellement l\'accès à ses anciens salons dans Discord, puis cliquez sur Actualiser.'
+              : 'The Logoto Restore role was assigned to the bot, but permissions are still missing on Discord. If Logoto Restore was not enabled before the bot was removed, grant access to its old channels manually in Discord, then click Refresh.',
           });
           return;
         }
@@ -727,14 +720,14 @@ export function DashboardView({ locale }: DashboardViewProps) {
           setBannerMsg({
             kind: 'err',
             text: isFr
-              ? 'Rôle Logoto Restore attribué au bot, mais aucun salon #log-logoto existant n’a été trouvé. Si ce rôle n’avait pas été activé avant le retrait du bot, donnez au bot l’accès à votre ancienne catégorie Logoto dans Discord puis actualisez, ou lancez une initialisation ci-dessous.'
-              : 'Logoto Restore role was assigned to the bot, but no existing #log-logoto channel was found. If this role was not enabled before removing the bot, grant the bot access to your old Logoto category in Discord then refresh, or initialize below.',
+              ? 'Le rôle Logoto Restore a été attribué au bot, mais aucun salon #log-logoto n\'a été trouvé. Si ce rôle n\'était pas activé avant le retrait du bot, donnez-lui l\'accès à l\'ancienne catégorie Logoto dans Discord, puis actualisez, ou lancez une initialisation ci-dessous.'
+              : 'The Logoto Restore role was assigned to the bot, but no #log-logoto channel was found. If the role was not enabled before the bot was removed, give the bot access to the old Logoto category in Discord, then refresh, or run the setup below.',
           });
           return;
         }
         const okText = isFr
           ? `Logoto Restore activé et synchronisé sur ${syncedCount} salon(s) Logoto.`
-          : `Logoto Restore enabled and synced across ${syncedCount} Logoto channel(s).`;
+          : `Logoto Restore enabled and synced on ${syncedCount} Logoto channel(s).`;
         setBannerMsg({ kind: 'ok', text: okText });
         setBotConfigFeedback({ kind: 'ok', text: okText });
         return;
@@ -752,7 +745,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
       if (updates.syncRestoreRole) {
         const okText = isFr
           ? `Permissions de Logoto Restore synchronisées sur ${syncedCount} salon(s) Logoto.`
-          : `Logoto Restore permissions synced across ${syncedCount} Logoto channel(s).`;
+          : `Logoto Restore permissions synced on ${syncedCount} Logoto channel(s).`;
         setBannerMsg({ kind: 'ok', text: okText });
         setBotConfigFeedback({ kind: 'ok', text: okText });
         return;
@@ -762,8 +755,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
         const syncHint = formatSyncAtHint(data.syncAt ?? data.config.syncAt, isFr);
         const okText = data.deferred
           ? isFr
-            ? `Fuseau horaire enregistré : ${data.config.timezone} (${data.config.localTime}). File d'attente intelligente : synchronisation Discord prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
-            : `Timezone saved: ${data.config.timezone} (${data.config.localTime}). Smart queue: Discord sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
+            ? `Fuseau horaire enregistré : ${data.config.timezone} (${data.config.localTime}). Synchronisation Discord prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour respecter les limites de Discord.`
+            : `Timezone saved: ${data.config.timezone} (${data.config.localTime}). Discord sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to stay within Discord's rate limits.`
           : isFr
             ? `Fuseau horaire enregistré : ${data.config.timezone} (heure locale : ${data.config.localTime}).`
             : `Timezone saved: ${data.config.timezone} (local time: ${data.config.localTime}).`;
@@ -777,8 +770,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
         const syncHint = formatSyncAtHint(data.syncAt ?? data.config.syncAt, isFr);
         const okText = data.deferred
           ? isFr
-            ? `Langue du bot enregistrée : ${langName}. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
-            : `Bot language saved: ${langName}. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
+            ? `Langue du bot enregistrée : ${langName}. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour respecter les limites de Discord.`
+            : `Bot language saved: ${langName}. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to stay within Discord's rate limits.`
           : isFr
             ? `Langue du bot mise à jour : ${langName}.`
             : `Bot language updated: ${langName}.`;
@@ -792,8 +785,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setBotConfigFeedback({ kind: 'ok', text: fallbackOk });
     } catch {
       const netErr = isFr
-        ? 'Erreur réseau ou délai dépassé lors de la communication avec Discord. Réessayez.'
-        : 'Network error or timeout while communicating with Discord. Please try again.';
+        ? 'Erreur réseau ou délai dépassé pendant la communication avec Discord. Réessayez.'
+        : 'Network error or timeout while communicating with Discord. Try again.';
       setBannerMsg({ kind: 'err', text: netErr });
       setBotConfigFeedback({ kind: 'err', text: netErr });
     } finally {
@@ -810,7 +803,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
     const norm = normalizeTimeZone(customTzInput);
     if (!norm) {
       const errText = isFr
-        ? 'Fuseau invalide. Exemple : Europe/Paris, Asia/Pyongyang, UTC+1.'
+        ? 'Fuseau invalide. Exemples : Europe/Paris, Asia/Tokyo, UTC+1.'
         : 'Invalid timezone. Example: Europe/Paris, Asia/Pyongyang, UTC+1.';
       setBannerMsg({ kind: 'err', text: errText });
       setBotConfigFeedback({ kind: 'err', text: errText });
@@ -917,8 +910,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
     } else if (!isSafeImageUrl(cleanVal)) {
       setFormError(
         isFr
-          ? "L'URL doit commencer par https:// et pointer vers un domaine valide."
-          : 'URL must start with https:// and point to a valid host.'
+          ? "Le lien doit commencer par https:// et pointer vers un domaine valide."
+          : 'The link must start with https:// and point to a valid domain.'
       );
       return;
     }
@@ -953,15 +946,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
             : `Channel #${previewChannelName} is already up to date.`
           : data.deferred
             ? isFr
-              ? `Salon #${previewChannelName} enregistré dans la file d'attente. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour éviter le spam.`
-              : `Channel #${previewChannelName} saved in the queue. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to avoid rate limits.`
+              ? `Salon #${previewChannelName} enregistré. Synchronisation prévue ${syncHint ? `dans ${syncHint}` : 'sous peu'} pour respecter les limites de Discord.`
+              : `Channel #${previewChannelName} saved. Sync scheduled ${syncHint ? `in ${syncHint}` : 'shortly'} to stay within Discord's rate limits.`
             : isFr
               ? `Salon #${previewChannelName} enregistré sur Discord.`
               : `Channel #${previewChannelName} saved on Discord.`,
       });
     } catch {
       setFormError(
-        isFr ? 'Erreur réseau lors de l’enregistrement.' : 'Network error while saving event.'
+        isFr ? 'Erreur réseau lors de l\'enregistrement.' : 'Network error while saving the event.'
       );
     } finally {
       setActionBusy(false);
@@ -999,7 +992,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
     } catch {
       setBannerMsg({
         kind: 'err',
-        text: isFr ? 'Erreur réseau lors de la suppression.' : 'Network error while deleting event.',
+        text: isFr ? 'Erreur réseau lors de la suppression.' : 'Network error while deleting the event.',
       });
     } finally {
       setActionBusy(false);
@@ -1011,7 +1004,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
     try {
       const res = await apiFetch(`/api/dashboard/guilds/${encodeURIComponent(detail.guild.id)}/export`);
       if (!res.ok) {
-        setBannerMsg({ kind: 'err', text: isFr ? 'Échec de l’export.' : 'Export failed.' });
+        setBannerMsg({ kind: 'err', text: isFr ? 'Échec de l\'export.' : 'Export failed.' });
         return;
       }
       const text = await res.text();
@@ -1025,7 +1018,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
       a.remove();
       URL.revokeObjectURL(url);
     } catch {
-      setBannerMsg({ kind: 'err', text: isFr ? 'Erreur réseau lors de l’export.' : 'Export network error.' });
+      setBannerMsg({ kind: 'err', text: isFr ? 'Erreur réseau lors de l’export.' : 'Network error during export.' });
     }
   };
 
@@ -1083,7 +1076,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
           ...(unchangedCount > 0 ? [`${unchangedCount} inchangé(s)`] : []),
           ...(deferredCount > 0
             ? [
-                `${deferredCount} en file d'attente${syncHint ? ` (${syncHint})` : ''}`,
+                `${deferredCount} en attente${syncHint ? ` (${syncHint})` : ''}`,
               ]
             : []),
           `${s.skipped} ignoré(s)`,
@@ -1094,7 +1087,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
           `${s.configUpdated} config`,
           ...(unchangedCount > 0 ? [`${unchangedCount} unchanged`] : []),
           ...(deferredCount > 0
-            ? [`${deferredCount} in smart queue${syncHint ? ` (${syncHint})` : ''}`]
+            ? [`${deferredCount} queued${syncHint ? ` (${syncHint})` : ''}`]
             : []),
           `${s.skipped} skipped`,
         ];
@@ -1108,7 +1101,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
     } catch {
       setBannerMsg({
         kind: 'err',
-        text: isFr ? 'Erreur réseau lors de l’importation.' : 'Network error during import.',
+        text: isFr ? 'Erreur réseau lors de l\'importation.' : 'Network error during import.',
       });
     } finally {
       setActionBusy(false);
@@ -1146,8 +1139,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setUploadStatusMsg({
         kind: 'err',
         text: isFr
-          ? 'Format non supporté. Utilisez une image PNG, JPG, GIF ou WEBP.'
-          : 'Unsupported format. Use a PNG, JPG, GIF, or WEBP image.',
+          ? 'Format non pris en charge. Utilisez une image PNG, JPG, GIF ou WEBP.'
+          : 'Unsupported format. Use a PNG, JPG, GIF or WEBP image.',
       });
       return;
     }
@@ -1176,8 +1169,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setUploadStatusMsg({
         kind: 'err',
         text: isFr
-          ? 'Sélectionnez un serveur configuré pour envoyer sur Discord.'
-          : 'Select a configured server to upload to Discord.',
+          ? 'Sélectionnez un serveur configuré pour envoyer l\'image sur Discord.'
+          : 'Select a configured server to upload the image to Discord.',
       });
       return;
     }
@@ -1248,15 +1241,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setUploadStatusMsg({
         kind: 'ok',
         text: isFr
-          ? `Image vérifiée et prête (${hostLabel}).`
-          : `Image verified and ready (${hostLabel}).`,
+          ? `Image vérifiée (${hostLabel}).`
+          : `Image verified (${hostLabel}).`,
       });
     } catch {
       setUploadStatusMsg({
         kind: 'err',
         text: isFr
           ? "Erreur réseau lors de l'envoi de l'image."
-          : 'Network error while uploading image.',
+          : 'Network error while uploading the image.',
       });
     } finally {
       setImageUploading(false);
@@ -1326,15 +1319,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
       setUploadStatusMsg({
         kind: 'ok',
         text: isFr
-          ? 'Image supprimée. Importez une nouvelle image avant d’enregistrer.'
-          : 'Image deleted. Upload a new image before saving.',
+          ? 'Image supprimée. Importez-en une nouvelle avant d\'enregistrer.'
+          : 'Image deleted. Upload a new one before saving.',
       });
     } catch {
       setUploadStatusMsg({
         kind: 'err',
         text: isFr
           ? "Erreur réseau lors de la suppression de l'image."
-          : 'Network error while deleting image.',
+          : 'Network error while deleting the image.',
       });
     } finally {
       setDeletingLixiodImage(false);
@@ -1369,7 +1362,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
     return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(cid)}&guild_id=${encodeURIComponent(guildId)}&permissions=805325872&scope=bot%20applications.commands`;
   };
 
-  // Loading state
   if (authLoading) {
     return (
       <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-20 text-center text-[#b9bbbe] text-sm">
@@ -1378,19 +1370,18 @@ export function DashboardView({ locale }: DashboardViewProps) {
     );
   }
 
-  // Unauthenticated Discord OAuth2 Screen (Clean, zero dev clutter)
   if (!user) {
     return (
       <div className="max-w-[600px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-20 animate-fade-in-up">
         <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-10 space-y-6 text-center">
           <div className="space-y-2.5">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight text-balance">
-              {isFr ? 'Dashboard Discord Logoto' : 'Logoto Discord Dashboard'}
+              {isFr ? 'Dashboard Logoto' : 'Logoto Dashboard'}
             </h1>
             <p className="text-sm sm:text-base text-[#b9bbbe] leading-relaxed">
               {isFr
-                ? 'Connectez-vous avec votre compte Discord pour initialiser Logoto et gérer vos événements en direct sur vos serveurs.'
-                : 'Sign in with your Discord account to initialize Logoto and manage scheduled events live on your servers.'}
+                ? 'Connectez-vous avec Discord pour configurer Logoto et gérer vos événements sur vos serveurs.'
+                : 'Sign in with Discord to set up Logoto and manage events on your servers.'}
             </p>
           </div>
 
@@ -1404,7 +1395,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
             <div className="rounded-lg bg-[#1e1f22] border border-white/10 px-4 py-3.5 text-sm text-[#b9bbbe]">
               {isFr
                 ? 'La connexion Discord est momentanément indisponible. Réessayez plus tard.'
-                : 'Discord sign-in is temporarily unavailable. Please try again later.'}
+                : 'Discord sign-in is temporarily unavailable. Try again later.'}
             </div>
           ) : (
             <div className="pt-2">
@@ -1422,7 +1413,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
     );
   }
 
-  // Reusable User & Account Bar (Uniform h-10 button sizing)
   const renderAccountBar = () => (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
       <div className="flex items-center gap-3.5 min-w-0">
@@ -1469,9 +1459,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
     </div>
   );
 
-  // =========================================================================
-  // STEP 1: STANDALONE SERVER SELECTION SCREEN
-  // =========================================================================
   if (!selectedGuildSummary) {
     return (
       <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6 animate-fade-in-up">
@@ -1503,8 +1490,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
             <AlertTriangle className="w-4 h-4 text-[#f04747] shrink-0" aria-hidden="true" />
             <span>
               {isFr
-                ? 'Le bot Discord est hors ligne côté serveur. Connectez le bot pour lire et modifier les salons en direct.'
-                : 'The Discord bot is currently offline on the server. Connect the bot to read and edit Discord channels live.'}
+                ? 'Le bot est hors ligne. Il doit être connecté pour lire et modifier les salons Discord.'
+                : 'The bot is offline. It must be connected to read and edit Discord channels.'}
             </span>
           </div>
         )}
@@ -1513,12 +1500,12 @@ export function DashboardView({ locale }: DashboardViewProps) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-extrabold text-[#F2F3F5] tracking-tight">
-                {isFr ? 'Sélectionnez un serveur Discord' : 'Select a Discord Server'}
+                {isFr ? 'Choisissez un serveur' : 'Select a server'}
               </h2>
               <p className="text-sm text-[#b9bbbe] mt-1">
                 {isFr
-                  ? 'Choisissez le serveur que vous souhaitez initialiser ou configurer.'
-                  : 'Choose the server you want to initialize or configure.'}
+                  ? 'Sélectionnez le serveur à configurer.'
+                  : 'Select the server you want to configure.'}
               </p>
             </div>
 
@@ -1533,7 +1520,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                     [
                       { id: 'all', label: isFr ? 'Tous' : 'All' },
                       { id: 'configured', label: isFr ? 'Configurés' : 'Configured' },
-                      { id: 'unconfigured', label: isFr ? 'À préparer' : 'Setup' },
+                      { id: 'unconfigured', label: isFr ? 'À configurer' : 'To set up' },
                     ] as const
                   ).map((item) => (
                     <button
@@ -1577,8 +1564,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
           ) : guilds.length === 0 ? (
             <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-12 text-center text-sm text-[#b9bbbe]">
               {isFr
-                ? 'Aucun serveur trouvé avec les permissions Administrateur ou Gérer le serveur.'
-                : 'No servers found with Administrator or Manage Server permission.'}
+                ? 'Aucun serveur sur lequel vous avez la permission Administrateur ou Gérer le serveur.'
+                : 'No servers where you have the Administrator or Manage Server permission.'}
             </div>
           ) : filteredGuilds.length === 0 ? (
             <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-12 text-center text-sm text-[#b9bbbe]">
@@ -1604,7 +1591,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                       : 'Manage'
                     : isFr
                       ? 'Initialiser'
-                      : 'Setup'
+                      : 'Set up'
                   : isFr
                     ? 'Inviter'
                     : 'Invite';
@@ -1656,14 +1643,10 @@ export function DashboardView({ locale }: DashboardViewProps) {
     );
   }
 
-  // =========================================================================
-  // STEP 2: DEDICATED SELECTED SERVER WORKSPACE
-  // =========================================================================
   return (
     <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6 animate-fade-in-up">
       {renderAccountBar()}
 
-      {/* Server Contextual Header + Back to Server Selection */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl bg-[#2b2d31] border border-white/[0.08] p-4 sm:p-5">
         <div className="flex items-center gap-3.5 min-w-0">
           <button
@@ -1703,7 +1686,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                     ·
                   </span>
                   <span className="hidden sm:inline">
-                    {isFr ? `Boost Niveau ${detail.guild.premiumTier}` : `Boost Level ${detail.guild.premiumTier}`}
+                    {isFr ? `Boost niveau ${detail.guild.premiumTier}` : `Boost level ${detail.guild.premiumTier}`}
                   </span>
                 </p>
               )}
@@ -1711,7 +1694,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
           </div>
         </div>
 
-        {/* Separated Bot Config vs Events Config Switcher (Uniform h-10 buttons) */}
         {detail?.configured && detail.botPermissionsOk && (
           <div
             role="tablist"
@@ -1828,7 +1810,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
         <div className="rounded-xl bg-[#2b2d31] border border-[#f04747]/50 p-6 space-y-4 max-w-2xl">
           <div className="space-y-2">
             <h3 className="font-display text-lg font-bold text-[#f04747]">
-              {isFr ? 'Permissions du bot manquantes' : 'Missing Bot Permissions'}
+              {isFr ? 'Permissions du bot manquantes' : 'Missing bot permissions'}
             </h3>
             <p className="text-sm text-[#F2F3F5]/85 whitespace-pre-line">{detail.botPermissionsError}</p>
           </div>
@@ -1846,11 +1828,11 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <p className="text-xs text-[#b9bbbe] leading-relaxed">
                     {detail.botCanManageRoles
                       ? isFr
-                        ? 'Le bot ne possède plus ce rôle. Réattribuez-lui le rôle Logoto Restore pour lui redonner accès aux salons de configuration.'
-                        : 'The bot no longer has this role. Re-assign the Logoto Restore role to restore access to your configuration channels.'
+                        ? 'Le bot n\'a plus ce rôle. Réattribuez-lui le rôle Logoto Restore pour qu\'il retrouve l\'accès aux salons de configuration.'
+                        : 'The bot no longer has this role. Assign the Logoto Restore role to it again so it can access the configuration channels.'
                       : isFr
-                        ? 'Le bot n’a pas la permission Gérer les rôles (ManageRoles). Attribuez-lui le rôle Logoto Restore manuellement dans Discord puis cliquez sur Actualiser.'
-                        : 'The bot lacks Manage Roles (ManageRoles) permission. Assign the Logoto Restore role manually in Discord, then click Refresh.'}
+                        ? 'Le bot n\'a pas la permission Gérer les rôles (ManageRoles). Attribuez-lui le rôle Logoto Restore manuellement dans Discord, puis cliquez sur Actualiser.'
+                        : 'The bot does not have the Manage Roles (ManageRoles) permission. Assign the Logoto Restore role manually in Discord, then click Refresh.'}
                   </p>
                 </div>
               </div>
@@ -1876,8 +1858,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                       ? 'Attribution en cours…'
                       : 'Assigning…'
                     : isFr
-                      ? 'Attribuer le rôle Logoto Restore au bot'
-                      : 'Assign Logoto Restore role to bot'}
+                      ? 'Attribuer Logoto Restore au bot'
+                      : 'Assign Logoto Restore to the bot'}
                 </span>
               </button>
             )}
@@ -1894,7 +1876,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
           </div>
         </div>
       ) : !detail.configured ? (
-        /* Live /setup Flow */
         <form
           onSubmit={handleSetupGuild}
           className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-6 sm:p-8 space-y-6 max-w-2xl"
@@ -1902,13 +1883,13 @@ export function DashboardView({ locale }: DashboardViewProps) {
           <div>
             <h3 className="font-display text-xl font-bold text-[#F2F3F5]">
               {isFr
-                ? `Initialiser Logoto sur ${detail.guild.name} (/setup)`
-                : `Initialize Logoto on ${detail.guild.name} (/setup)`}
+                ? `Configurer Logoto sur ${detail.guild.name} (/setup)`
+                : `Set up Logoto on ${detail.guild.name} (/setup)`}
             </h3>
             <p className="text-sm text-[#b9bbbe] mt-1">
               {isFr
-                ? 'Crée la catégorie privée Logoto et le salon #log-logoto avec votre langue et votre fuseau horaire.'
-                : 'Creates the private Logoto category and #log-logoto channel with your language and timezone.'}
+                ? 'Crée la catégorie privée Logoto et le salon #log-logoto, avec la langue et le fuseau horaire choisis.'
+                : 'Creates the private Logoto category and the #log-logoto channel, with the language and timezone you choose.'}
             </p>
           </div>
 
@@ -1918,25 +1899,25 @@ export function DashboardView({ locale }: DashboardViewProps) {
               <div className="space-y-1">
                 <p className="text-xs font-bold text-[#F2F3F5]">
                   {isFr
-                    ? 'Vous aviez déjà une configuration Logoto sur ce serveur ?'
-                    : 'Already had a Logoto configuration on this server?'}
+                    ? 'Logoto était déjà configuré sur ce serveur ?'
+                    : 'Was Logoto already set up on this server?'}
                 </p>
                 <p className="text-xs text-[#b9bbbe] leading-relaxed">
                   {detail.config.restoreRoleId && !detail.config.restoreRoleEnabled
                     ? detail.botCanManageRoles
                       ? isFr
-                        ? 'Le rôle Logoto Restore est présent sur ce serveur. Cliquez sur « Récupérer avec Logoto Restore » pour l’attribuer au bot et retrouver vos anciens salons (fonctionne si Logoto Restore avait été activé avant de retirer le bot).'
-                        : 'The Logoto Restore role exists on this server. Click "Recover with Logoto Restore" to assign it to the bot and regain access to your old channels (works if Logoto Restore was enabled before removing the bot).'
+                        ? 'Le rôle Logoto Restore existe sur ce serveur. Cliquez sur « Récupérer avec Logoto Restore » pour l\'attribuer au bot et retrouver vos anciens salons (possible uniquement si Logoto Restore était activé avant le retrait du bot).'
+                        : 'The Logoto Restore role exists on this server. Click "Recover with Logoto Restore" to assign it to the bot and regain access to your old channels (only possible if Logoto Restore was enabled before the bot was removed).'
                       : isFr
-                        ? 'Le rôle Logoto Restore existe sur ce serveur, mais le bot n’a pas la permission Gérer les rôles. Attribuez-lui Logoto Restore manuellement dans Discord puis cliquez sur Actualiser.'
-                        : 'The Logoto Restore role exists on this server, but the bot lacks Manage Roles. Assign Logoto Restore to the bot manually in Discord, then click Refresh.'
+                        ? 'Le rôle Logoto Restore existe sur ce serveur, mais le bot n\'a pas la permission Gérer les rôles. Attribuez-lui le rôle manuellement dans Discord, puis cliquez sur Actualiser.'
+                        : 'The Logoto Restore role exists on this server, but the bot does not have the Manage Roles permission. Assign the role to it manually in Discord, then click Refresh.'
                     : detail.config.restoreRoleEnabled
                       ? isFr
-                        ? 'Le rôle Logoto Restore est déjà attribué au bot, mais aucun salon #log-logoto n’est visible. Si Logoto Restore n’avait pas été activé avant de retirer le bot, autorisez manuellement le rôle du bot sur votre ancienne catégorie Logoto dans Discord puis cliquez sur Actualiser.'
-                        : 'The Logoto Restore role is already assigned to the bot, but no #log-logoto channel is visible. If Logoto Restore was not enabled before removing the bot, manually grant the bot role access to your old Logoto category in Discord, then click Refresh.'
+                        ? 'Le rôle Logoto Restore est déjà attribué au bot, mais aucun salon #log-logoto n\'est visible. Si Logoto Restore n\'était pas activé avant le retrait du bot, donnez au rôle du bot l\'accès à l\'ancienne catégorie Logoto dans Discord, puis cliquez sur Actualiser.'
+                        : 'The Logoto Restore role is already assigned to the bot, but no #log-logoto channel is visible. If Logoto Restore was not enabled before the bot was removed, give the bot\'s role access to the old Logoto category in Discord, then click Refresh.'
                       : isFr
-                        ? 'Si vous aviez déjà configuré Logoto et retiré le bot : ajoutez le rôle Logoto Restore au bot dans Discord (si vous l’aviez activé avant), ou autorisez le rôle du bot sur votre ancienne catégorie Logoto puis cliquez sur Actualiser. Sinon, initialisez Logoto ci-dessous.'
-                        : 'If you previously configured Logoto and removed the bot: assign the Logoto Restore role to the bot in Discord (if enabled beforehand), or grant the bot role access to your old Logoto category then click Refresh. Otherwise, initialize below.'}
+                        ? 'Si vous aviez configuré Logoto avant de retirer le bot, attribuez-lui le rôle Logoto Restore dans Discord (s\'il était activé), ou donnez au rôle du bot l\'accès à l\'ancienne catégorie Logoto, puis cliquez sur Actualiser. Sinon, configurez Logoto ci-dessous.'
+                        : 'If you had set up Logoto before removing the bot, assign the Logoto Restore role to it in Discord (if it was enabled), or give the bot\'s role access to the old Logoto category, then click Refresh. Otherwise, set up Logoto below.'}
                 </p>
               </div>
             </div>
@@ -2003,7 +1984,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                 type="text"
                 value={setupTz}
                 onChange={(e) => setSetupTz(e.target.value)}
-                placeholder="Europe/Paris, Asia/Pyongyang, UTC+1"
+                placeholder="Europe/Paris, Asia/Tokyo, UTC+1"
                 list="common-tz-list"
                 className="w-full h-11 px-3 rounded-lg bg-[#1e1f22] border border-white/10 text-sm font-mono text-[#F2F3F5]"
               />
@@ -2030,8 +2011,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
               <span className="block text-xs text-[#b9bbbe]">
                 {detail.botCanManageRoles
                   ? isFr
-                    ? 'Crée un rôle sans permission serveur, l’ajoute au bot et copie ses accès salons pour retrouver la config après réinvitation.'
-                    : 'Creates a role with no server-wide permissions, assigns it to the bot, and mirrors channel permissions for easy recovery.'
+                    ? 'Crée un rôle sans permission sur le serveur, l\'attribue au bot et copie ses accès aux salons, afin de retrouver la configuration si le bot est réinvité.'
+                    : 'Creates a role with no server-wide permissions, assigns it to the bot and copies its channel permissions, so the configuration can be recovered if the bot is re-invited.'
                   : isFr
                     ? 'Nécessite la permission Gérer les rôles (ManageRoles) sur ce serveur.'
                     : 'Requires the Manage Roles (ManageRoles) permission on this server.'}
@@ -2054,19 +2035,16 @@ export function DashboardView({ locale }: DashboardViewProps) {
           </button>
         </form>
       ) : activeTab === 'bot' ? (
-        /* =====================================================================
-           TAB 2: BOT CONFIGURATION
-           ===================================================================== */
         <div className="space-y-6">
           <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 sm:p-6 space-y-6">
             <div className="pb-4 border-b border-white/[0.08]">
               <h3 className="font-display text-lg font-bold text-[#F2F3F5]">
-                {isFr ? 'Paramètres du bot sur ce serveur' : 'Bot Settings for this Server'}
+                {isFr ? 'Paramètres du bot' : 'Bot settings'}
               </h3>
               <p className="text-sm text-[#b9bbbe] mt-1">
                 {isFr
-                  ? 'Ces réglages sont stockés directement dans le sujet de #log-logoto sur Discord.'
-                  : 'These settings are stored directly inside your #log-logoto channel topic on Discord.'}
+                  ? 'Ces paramètres sont enregistrés dans le sujet du salon #log-logoto.'
+                  : 'These settings are stored in the topic of the #log-logoto channel.'}
               </p>
             </div>
 
@@ -2114,7 +2092,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
               <div className="md:col-span-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <label htmlFor="live-tz-select" className="block text-xs font-semibold text-[#b9bbbe]">
-                    {isFr ? 'Fuseau rapide (IANA)' : 'Quick Timezone'}
+                    {isFr ? 'Fuseaux courants (IANA)' : 'Common timezones'}
                   </label>
                   {pendingAction === 'timezone' && (
                     <span className="inline-flex items-center gap-1 text-[11px] text-[#a3ab72]">
@@ -2156,7 +2134,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
 
               <form onSubmit={handleCustomTzSubmit} className="md:col-span-4 space-y-2">
                 <label htmlFor="live-tz-custom" className="block text-xs font-semibold text-[#b9bbbe]">
-                  {isFr ? 'Fuseau personnalisé (IANA / UTC±)' : 'Custom timezone (IANA / UTC±)'}
+                  {isFr ? 'Autre fuseau (IANA ou UTC±)' : 'Other timezone (IANA or UTC±)'}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -2165,7 +2143,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                     value={customTzInput}
                     disabled={pendingAction === 'timezone'}
                     onChange={(e) => setCustomTzInput(e.target.value)}
-                    placeholder="Asia/Pyongyang, Europe/Paris, UTC+1"
+                    placeholder="Asia/Tokyo, Europe/Paris, UTC+1"
                     list="live-tz-list"
                     className="flex-1 min-w-0 h-11 px-3 rounded-lg bg-[#1e1f22] border border-white/10 text-sm font-mono text-[#F2F3F5] disabled:opacity-60"
                   />
@@ -2199,7 +2177,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#1e1f22]/70 border border-white/[0.06] px-3.5 py-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#b9bbbe]">
                 <span>
-                  {isFr ? 'Fuseau actif :' : 'Active timezone:'}{' '}
+                  {isFr ? 'Fuseau actuel :' : 'Active timezone:'}{' '}
                   <strong className="font-mono text-[#F2F3F5]">{detail.config.timezone}</strong>
                 </span>
                 <span>
@@ -2230,7 +2208,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <div className="flex items-center gap-2 flex-wrap">
                     <Shield className="w-4 h-4 text-[#a3ab72] shrink-0" aria-hidden="true" />
                     <span className="text-sm font-semibold text-[#F2F3F5]">
-                      {isFr ? 'Rôle Logoto Restore' : 'Logoto Restore Role'}
+                      {isFr ? 'Rôle Logoto Restore' : 'Logoto Restore role'}
                     </span>
                     <span
                       className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
@@ -2250,8 +2228,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   </div>
                   <p className="text-xs text-[#b9bbbe] leading-relaxed max-w-xl">
                     {isFr
-                      ? 'Si vous retirez puis réinvitez le bot, Logoto Restore permet de retrouver automatiquement la configuration.'
-                      : 'If you remove and re-invite the bot, Logoto Restore lets it recover your configuration.'}
+                      ? 'Si le bot est retiré puis réinvité, Logoto Restore lui permet de retrouver la configuration automatiquement.'
+                      : 'If the bot is removed and re-invited, Logoto Restore lets it recover the configuration automatically.'}
                   </p>
                 </div>
 
@@ -2339,8 +2317,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
                     {isFr
-                      ? 'Permission manquante : accordez Gérer les rôles (ManageRoles) à Logoto pour activer ou gérer ce rôle.'
-                      : 'Missing permission: grant Manage Roles (ManageRoles) to Logoto to enable or manage this role.'}
+                      ? 'Permission manquante : donnez la permission Gérer les rôles (ManageRoles) à Logoto pour activer ou gérer ce rôle.'
+                      : 'Missing permission: give Logoto the Manage Roles (ManageRoles) permission to enable or manage this role.'}
                   </span>
                 </div>
               )}
@@ -2356,7 +2334,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0b232]/15 text-[#f0b232] text-[11px] font-medium whitespace-nowrap">
                     <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                     <span>
-                      {isFr ? "File d'attente" : 'Queued'}
+                      {isFr ? "En attente" : 'Queued'}
                       {formatSyncAtHint(detail.config.syncAt, isFr)
                         ? ` · ${formatSyncAtHint(detail.config.syncAt, isFr)}`
                         : ''}
@@ -2375,16 +2353,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
             </div>
           </div>
 
-          {/* Backup & Restore (.txt) - Uniform button sizes */}
           <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="font-display text-base font-bold text-[#F2F3F5]">
-                {isFr ? 'Sauvegarde & Importation (.txt)' : 'Backup & Restore (.txt)'}
+                {isFr ? 'Sauvegarde et importation (.txt)' : 'Backup and restore (.txt)'}
               </h3>
               <p className="text-xs text-[#b9bbbe] mt-1">
                 {isFr
-                  ? 'Exportez ou restaurez la configuration complète (fuseau, langue et salons événements).'
-                  : 'Export or restore your full server configuration (timezone, language, and event channels).'}
+                  ? 'Exportez ou restaurez la configuration complète : fuseau horaire, langue et salons d\'événements.'
+                  : 'Export or restore the full configuration: timezone, language and event channels.'}
               </p>
             </div>
 
@@ -2418,15 +2395,11 @@ export function DashboardView({ locale }: DashboardViewProps) {
           </div>
         </div>
       ) : (
-        /* =====================================================================
-           TAB 1: SCHEDULED EVENTS CONFIGURATION (RESPONSIVE TABLE + MOBILE CARDS)
-           ===================================================================== */
         <div className="space-y-6">
-          {/* Events Toolbar */}
           <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 className="font-display text-lg font-bold text-[#F2F3F5]">
-                {isFr ? 'Événements programmés' : 'Scheduled Events'}{' '}
+                {isFr ? 'Événements programmés' : 'Scheduled events'}{' '}
                 <span className="font-mono text-sm text-[#a3ab72] tabular-nums">
                   ({detail.events.length})
                 </span>
@@ -2452,7 +2425,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isFr ? 'Rechercher un salon…' : 'Search channel…'}
+                  placeholder={isFr ? 'Rechercher un événement…' : 'Search events…'}
                   className="w-full h-11 pl-9 pr-3 rounded-lg bg-[#1e1f22] border border-white/10 text-sm text-[#F2F3F5]"
                 />
               </div>
@@ -2492,7 +2465,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
             </div>
           </div>
 
-          {/* Create / Edit Event Form */}
           {formOpen && (
             <form
               ref={eventFormRef}
@@ -2504,14 +2476,14 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <h4 className="font-display text-base font-bold text-[#F2F3F5]">
                     {editingChannelId
                       ? isFr
-                        ? "Modifier l'événement Discord"
-                        : 'Edit Discord Event'
+                        ? "Modifier l'événement"
+                        : 'Edit event'
                       : isFr
-                        ? 'Créer un salon événement Discord'
-                        : 'Create Discord Event Channel'}
+                        ? 'Créer un événement'
+                        : 'Create event'}
                   </h4>
                   <p className="text-xs text-[#b9bbbe] mt-0.5">
-                    {isFr ? 'Salon cible :' : 'Target channel:'}{' '}
+                    {isFr ? 'Salon :' : 'Target channel:'}{' '}
                     <code className="font-mono text-[#a3ab72]">#{previewChannelName}</code>
                   </p>
                 </div>
@@ -2583,8 +2555,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
                     {isFr
-                      ? `Boost Niveau 2 requis pour les bannières (serveur actuellement au niveau ${detail.guild.premiumTier}).`
-                      : `Boost Level 2 required for banners (server is currently Level ${detail.guild.premiumTier}).`}
+                      ? `Le niveau de boost 2 est requis pour les bannières (niveau actuel du serveur : ${detail.guild.premiumTier}).`
+                      : `Boost level 2 is required for banners (current server level: ${detail.guild.premiumTier}).`}
                   </span>
                 </p>
               )}
@@ -2593,8 +2565,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
                     {isFr
-                      ? `Boost Niveau 1 requis pour les images d'invitation (serveur actuellement au niveau ${detail.guild.premiumTier}).`
-                      : `Boost Level 1 required for invite splashes (server is currently Level ${detail.guild.premiumTier}).`}
+                      ? `Le niveau de boost 1 est requis pour les fonds d'invitation (niveau actuel du serveur : ${detail.guild.premiumTier}).`
+                      : `Boost level 1 is required for invite splashes (current server level: ${detail.guild.premiumTier}).`}
                   </span>
                 </p>
               )}
@@ -2620,7 +2592,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[#b9bbbe]">
-                        {isFr ? '4. Image de l’événement' : '4. Event image'}
+                        {isFr ? '4. Image' : '4. Image'}
                       </span>
 
                       <div ref={sourceMenuRef} className="relative">
@@ -2633,13 +2605,13 @@ export function DashboardView({ locale }: DashboardViewProps) {
                           className="inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-[#1e1f22] hover:bg-[#313338] border border-white/12 text-xs font-semibold text-[#F2F3F5] cursor-pointer disabled:opacity-50 whitespace-nowrap"
                         >
                           <span className="text-[#b9bbbe] font-normal">
-                            {isFr ? 'Méthode :' : 'Source:'}
+                            {isFr ? 'Source :' : 'Source:'}
                           </span>
                           <span className="text-[#a3ab72]">
                             {imageSourceMode === 'thirdparty'
                               ? isFr
-                                ? 'Nos serveurs'
-                                : 'Ours servers'
+                                ? 'Hébergement Logoto'
+                                : 'Logoto hosting'
                               : imageSourceMode === 'discord'
                                 ? 'Discord'
                                 : isFr
@@ -2657,7 +2629,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                         {sourceMenuOpen && (
                           <div
                             role="menu"
-                            aria-label={isFr ? "Choix de la source d'image" : 'Image source options'}
+                            aria-label={isFr ? "Source de l'image" : 'Image source'}
                             className="absolute right-0 top-full mt-1.5 w-64 rounded-lg bg-[#1e1f22] border border-white/15 shadow-xl py-1 z-30"
                           >
                             <button
@@ -2674,12 +2646,12 @@ export function DashboardView({ locale }: DashboardViewProps) {
                             >
                               <div className="min-w-0">
                                 <p className="text-xs font-semibold text-[#F2F3F5]">
-                                  {isFr ? 'Nos serveurs (par défaut)' : 'Ours servers (default)'}
+                                  {isFr ? 'Hébergement Logoto (par défaut)' : 'Logoto hosting (default)'}
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Envoi sécurisé sur nos serveurs'
-                                    : 'Secure upload on ours servers'}
+                                    ? 'Envoi sécurisé vers l\'hébergeur de Logoto'
+                                    : 'Secure upload to Logoto\'s host'}
                                 </p>
                               </div>
                               {imageSourceMode === 'thirdparty' && (
@@ -2706,7 +2678,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
                                     ? 'Stockée dans le salon privé du bot'
-                                    : 'Stored inside the bot private channel'}
+                                    : 'Stored in the bot\'s private channel'}
                                 </p>
                               </div>
                               {imageSourceMode === 'discord' && (
@@ -2731,8 +2703,8 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                 </p>
                                 <p className="text-[11px] text-[#b9bbbe] mt-0.5">
                                   {isFr
-                                    ? 'Coller une URL'
-                                    : 'Paste an URL'}
+                                    ? 'Coller un lien'
+                                    : 'Paste a link'}
                                 </p>
                               </div>
                               {imageSourceMode === 'direct' && (
@@ -2752,7 +2724,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                         >
                           <Link2 className="w-3.5 h-3.5 text-[#a3ab72]" aria-hidden="true" />
                           <span>
-                            {isFr ? "URL de l'image" : 'Image URL'}
+                            {isFr ? "Lien de l'image" : 'Image link'}
                           </span>
                         </label>
                         <input
@@ -2813,24 +2785,24 @@ export function DashboardView({ locale }: DashboardViewProps) {
                             <p className="text-sm font-semibold text-[#F2F3F5]">
                               {imageUploading
                                 ? isFr
-                                  ? 'Vérification et envoi de l’image…'
-                                  : 'Checking & uploading image…'
+                                  ? 'Vérification et envoi de l\'image…'
+                                  : 'Checking and uploading the image…'
                                 : uploadCooldownSec > 0
                                   ? isFr
                                     ? `Patientez ${uploadCooldownSec} s avant un nouvel envoi…`
                                     : `Wait ${uploadCooldownSec}s before uploading again…`
                                   : isFr
-                                    ? 'Déposez votre image ici ou importez un fichier'
-                                    : 'Drop your image here or choose a file'}
+                                    ? 'Déposez une image ici ou sélectionnez un fichier'
+                                    : 'Drop an image here or choose a file'}
                             </p>
                             <p className="text-xs text-[#b9bbbe]">
                               {imageSourceMode === 'discord'
                                 ? isFr
-                                  ? `Envoi dans #log-logoto (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} Mo)`
-                                  : `Uploads to #log-logoto (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} MB)`
+                                  ? `Envoi dans #log-logoto (PNG, JPG, GIF, WEBP, ${MAX_IMAGE_UPLOAD_MB} Mo maximum)`
+                                  : `Upload to #log-logoto (PNG, JPG, GIF, WEBP, up to ${MAX_IMAGE_UPLOAD_MB} MB)`
                                 : isFr
-                                  ? `Hébergement sur nos serveurs (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} Mo)`
-                                  : `Host on ours servers (PNG, JPG, GIF, WEBP — max ${MAX_IMAGE_UPLOAD_MB} MB)`}
+                                  ? `Hébergement Logoto (PNG, JPG, GIF, WEBP, ${MAX_IMAGE_UPLOAD_MB} Mo maximum)`
+                                  : `Logoto hosting (PNG, JPG, GIF, WEBP, up to ${MAX_IMAGE_UPLOAD_MB} MB)`}
                             </p>
                           </div>
                         </div>
@@ -2881,7 +2853,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                   }}
                                   className="inline-flex items-center h-7 px-2.5 rounded bg-[#2b2d31] hover:bg-[#313338] border border-white/15 text-[11px] font-semibold text-[#F2F3F5] cursor-pointer whitespace-nowrap"
                                 >
-                                  {isFr ? 'Passer à Discord' : 'Switch to Discord'}
+                                  {isFr ? 'Utiliser Discord' : 'Use Discord'}
                                 </button>
                               )}
                           </div>
@@ -2891,7 +2863,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   </div>
                 )}
 
-                {/* Adapted Preview Container */}
                 {draftType === 'n' ? (
                   <div className="rounded-lg bg-[#1e1f22] border border-white/[0.08] p-4 flex items-center gap-3.5">
                     {detail.guild.iconUrl ? (
@@ -2908,7 +2879,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                     )}
                     <div className="min-w-0">
                       <p className="text-xs text-[#b9bbbe]">
-                        {isFr ? 'Aperçu du nom Discord' : 'Discord Name Preview'}
+                        {isFr ? 'Aperçu du nom' : 'Name preview'}
                       </p>
                       <p className="font-display text-base font-bold text-[#F2F3F5] truncate">
                         {draftValue.trim() || detail.guild.name}
@@ -2922,15 +2893,15 @@ export function DashboardView({ locale }: DashboardViewProps) {
                         <span className="font-semibold text-[#F2F3F5]">
                           {draftType === 'l'
                             ? isFr
-                              ? 'Aperçu du logo (Carré 1:1)'
-                              : 'Logo Preview (1:1 Square)'
+                              ? 'Aperçu du logo (1:1)'
+                              : 'Icon preview (1:1)'
                             : draftType === 'b'
                               ? isFr
-                                ? 'Aperçu de la bannière (Rectangle 16:9)'
-                                : 'Banner Preview (16:9 Rectangle)'
+                                ? 'Aperçu de la bannière (16:9)'
+                                : 'Banner preview (16:9)'
                               : isFr
-                                ? "Aperçu de l'image d'invitation (Rectangle 16:9)"
-                                : 'Invite Splash Preview (16:9 Rectangle)'}
+                                ? "Aperçu du fond d'invitation (16:9)"
+                                : 'Invite splash preview (16:9)'}
                         </span>
                         {currentImageHostLabel && isSafeImageUrl(draftValue) && (
                           <span className="text-[11px] text-[#b9bbbe]">
@@ -3037,18 +3008,17 @@ export function DashboardView({ locale }: DashboardViewProps) {
             </form>
           )}
 
-          {/* Events List: Empty State / Desktop Table / Mobile Cards */}
           <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] overflow-hidden">
             {filteredEvents.length === 0 ? (
               <div className="p-10 text-center space-y-4">
                 <p className="text-sm text-[#b9bbbe]">
                   {detail.events.length === 0
                     ? isFr
-                      ? 'Aucun événement programmé sur ce serveur. Cliquez sur « Créer un événement » pour commencer.'
-                      : 'No scheduled events on this server yet. Click "Create event" to get started.'
+                      ? 'Aucun événement programmé sur ce serveur. Cliquez sur « Créer un événement » pour en ajouter un.'
+                      : 'No scheduled events on this server. Click "Create event" to add one.'
                     : isFr
                       ? 'Aucun événement ne correspond à votre filtre.'
-                      : 'No events match your current filter.'}
+                      : 'No events match your filter.'}
                 </p>
                 {detail.events.length === 0 && (
                   <button
@@ -3062,7 +3032,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
               </div>
             ) : (
               <>
-                {/* Mobile Card Layout (< md) - Uniform h-10 equal-width buttons */}
                 <div className="md:hidden divide-y divide-white/[0.08]">
                   {filteredEvents.map((ev) => {
                     const isConfirming = confirmDeleteId === ev.id;
@@ -3106,7 +3075,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0b232]/15 text-[#f0b232] text-[11px] font-medium">
                                 <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                                 <span>
-                                  {isFr ? 'En attente pour Discord' : 'Queued for Discord'}
+                                  {isFr ? 'En attente de synchronisation' : 'Waiting to sync'}
                                   {formatSyncAtHint(ev.syncAt, isFr)
                                     ? ` · ${formatSyncAtHint(ev.syncAt, isFr)}`
                                     : ''}
@@ -3202,7 +3171,6 @@ export function DashboardView({ locale }: DashboardViewProps) {
                   })}
                 </div>
 
-                {/* Desktop High-Density Table (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
@@ -3252,7 +3220,7 @@ export function DashboardView({ locale }: DashboardViewProps) {
                                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#f0b232]/15 text-[#f0b232] font-sans text-[11px] font-medium">
                                     <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                                     <span>
-                                      {isFr ? 'En file' : 'Queued'}
+                                      {isFr ? 'En attente' : 'Queued'}
                                       {formatSyncAtHint(ev.syncAt, isFr)
                                         ? ` · ${formatSyncAtHint(ev.syncAt, isFr)}`
                                         : ''}

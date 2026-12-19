@@ -34,7 +34,6 @@ export function DocsView({
   return (
     <div className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 lg:py-12 flex-1 animate-fade-in-up">
       <div className="flex flex-col md:flex-row gap-6 md:gap-8 lg:gap-12">
-        {/* Sidebar (Sticky on Desktop, Horizontal Tab Strip on Mobile) */}
         <aside className="md:w-60 shrink-0">
           <div className="md:sticky md:top-24">
             <nav
@@ -62,32 +61,30 @@ export function DocsView({
           </div>
         </aside>
 
-        {/* Vertical Divider */}
         <div className="hidden md:block w-px bg-white/[0.08] shrink-0" aria-hidden="true" />
 
-        {/* Content Area - Spacious on Mobile & Desktop */}
         <main className="flex-1 min-w-0 w-full md:max-w-4xl space-y-6 pb-8">
           {activeSection === 'setup' && (
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? 'Configuration (Setup)' : 'Configuration (Setup)'}
+                  {isFr ? 'Configuration' : 'Setup'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? "Logoto automatise le changement de logo, de nom, de bannière et d'image d'invitation de votre serveur Discord, sans nécessiter de base de données externe."
-                    : "Logoto automates your Discord server's icon, name, banner, and invite image changes with zero external database or complex setup."}
+                    ? "Logoto modifie automatiquement le logo, le nom, la bannière et le fond d'invitation de votre serveur Discord. Aucune base de données externe n'est nécessaire."
+                    : "Logoto automatically changes your Discord server's icon, name, banner and invite splash. No external database is required."}
                 </p>
               </div>
 
               <div className="space-y-3 pt-2">
                 <h2 className="font-display text-xl font-bold text-[#a3ab72] pb-2 border-b border-white/[0.08]">
-                  {isFr ? 'Premiers pas' : 'Getting Started'}
+                  {isFr ? 'Premiers pas' : 'Getting started'}
                 </h2>
                 <p className="text-[15px] sm:text-base text-[#b9bbbe]">
                   {isFr
-                    ? 'Lancez simplement la commande de configuration initiale sur votre serveur :'
-                    : 'Run the initial setup command on your Discord server:'}
+                    ? 'Lancez la commande de configuration sur votre serveur :'
+                    : 'Run the setup command on your server:'}
                 </p>
                 <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-2">
@@ -96,8 +93,8 @@ export function DocsView({
                     </code>
                     <p className="text-sm sm:text-[15px] text-[#F2F3F5]/90 leading-relaxed">
                       {isFr
-                        ? 'Crée automatiquement la catégorie privée Logoto, le salon #log-logoto et configure votre langue et votre fuseau horaire.'
-                        : 'Automatically creates the private Logoto category, #log-logoto channel, and sets your language and timezone.'}
+                        ? 'Crée la catégorie privée Logoto et le salon #log-logoto, puis enregistre la langue et le fuseau horaire.'
+                        : 'Creates the private Logoto category and the #log-logoto channel, then saves the language and timezone.'}
                     </p>
                   </div>
                   <button
@@ -122,17 +119,17 @@ export function DocsView({
 
               <div className="rounded-xl bg-[#2b2d31] border border-[#8c935d]/40 p-5 sm:p-6 space-y-3 text-[15px] text-[#F2F3F5]/90 leading-relaxed">
                 <p className="font-semibold text-[#a3ab72]">
-                  {isFr ? 'Note importante : conservation de #log-logoto' : 'Important: keep #log-logoto'}
+                  {isFr ? 'Important : ne supprimez pas #log-logoto' : 'Important: keep #log-logoto'}
                 </p>
                 <p className="text-[#b9bbbe]">
                   {isFr
-                    ? 'Le salon nommé log-logoto doit impérativement exister sur votre serveur pour assurer le suivi technique et la configuration du fuseau horaire.'
-                    : 'The log-logoto channel must remain on your server to store your timezone/language configuration and receive execution logs.'}
+                    ? 'Le salon log-logoto doit rester sur votre serveur : il contient la configuration (fuseau horaire et langue) et reçoit les journaux d\'exécution.'
+                    : 'The log-logoto channel must stay on your server. It holds the configuration (timezone and language) and receives the execution logs.'}
                 </p>
                 <p className="text-[#b9bbbe]">
                   {isFr
-                    ? "Le bot utilise le sujet de ce salon pour enregistrer sa configuration (tz=...;lang=...) et publie ses comptes-rendus uniquement les jours où un changement programmé s'exécute."
-                    : 'The bot uses this channel topic to store configuration (tz=...;lang=...) and posts execution summaries only on days when a scheduled event runs.'}
+                    ? "Le bot enregistre sa configuration dans le sujet du salon (tz=...;lang=...). Il n'y publie un compte rendu que les jours où un changement programmé est appliqué."
+                    : 'The bot stores its configuration in the channel topic (tz=...;lang=...). It only posts a summary on days when a scheduled change is applied.'}
                 </p>
               </div>
             </section>
@@ -142,34 +139,34 @@ export function DocsView({
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? 'Fonctionnement Général' : 'General Operation'}
+                  {isFr ? 'Fonctionnement' : 'How it works'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? 'Logoto lit de manière autonome les salons textuels de votre catégorie privée Logoto pour planifier et exécuter vos mises à jour visuelles.'
-                    : 'Logoto autonomously reads the text channels inside your private Logoto category to schedule and apply your visual updates.'}
+                    ? 'Logoto lit les salons textuels de la catégorie privée Logoto pour planifier et appliquer les changements.'
+                    : 'Logoto reads the text channels in the private Logoto category to schedule and apply changes.'}
                 </p>
               </div>
 
               <div className="rounded-xl bg-[#2b2d31] border border-[#8c935d]/40 p-5 sm:p-6 text-[15px] leading-relaxed space-y-1.5">
                 <p className="font-semibold text-[#a3ab72]">
-                  {isFr ? 'Planification à 00h00 heure locale' : 'Midnight local execution'}
+                  {isFr ? 'Exécution à 00h00, heure locale' : 'Runs at 00:00 local time'}
                 </p>
                 <p className="text-[#b9bbbe]">
                   {isFr
-                    ? 'Toutes les mises à jour s’exécutent chaque jour à 00h00 dans le fuseau horaire défini pour votre serveur (modifiable via /settings ou le Dashboard).'
-                    : 'All scheduled updates trigger daily at 00:00 in your server’s configured timezone (adjustable anytime via /settings or the Web Dashboard).'}
+                    ? 'Les changements sont appliqués chaque jour à 00h00, dans le fuseau horaire du serveur. Ce fuseau se modifie avec /settings ou depuis le Dashboard.'
+                    : 'Changes are applied every day at 00:00 in the server\'s timezone. You can change the timezone with /settings or from the Dashboard.'}
                 </p>
               </div>
 
               <div className="space-y-4">
                 <h2 className="font-display text-xl font-bold text-[#a3ab72] pb-2 border-b border-white/[0.08]">
-                  {isFr ? 'Règles de priorité et limites' : 'Priority Rules and Limits'}
+                  {isFr ? 'Règles et limites' : 'Rules and limits'}
                 </h2>
                 <p className="text-[15px] text-[#b9bbbe]">
                   {isFr
-                    ? "Pour garantir la stabilité du serveur et respecter les quotas de l'API Discord, Logoto applique trois règles :"
-                    : 'To keep your server stable and respect Discord API rate limits, Logoto enforces three rules:'}
+                    ? "Pour respecter les limites de l'API Discord, Logoto applique trois règles :"
+                    : 'To stay within Discord API rate limits, Logoto applies three rules:'}
                 </p>
                 <ol className="space-y-3">
                   {[
@@ -177,22 +174,22 @@ export function DocsView({
                       num: '01',
                       title: isFr ? 'Un seul changement par type et par jour' : 'One change per type per day',
                       desc: isFr
-                        ? "Le nom du serveur peut changer une fois par jour, le logo une fois, la bannière une fois, et le fond d'invitation une fois."
-                        : 'The server name can change once per day, the logo once, the banner once, and the invite splash once.',
+                        ? "Le nom, le logo, la bannière et le fond d'invitation peuvent chacun être modifiés une fois par jour."
+                        : 'The name, icon, banner and invite splash can each be changed once per day.',
                     },
                     {
                       num: '02',
-                      title: isFr ? 'Modifications simultanées autorisées' : 'Simultaneous changes supported',
+                      title: isFr ? 'Plusieurs types le même jour' : 'Several types on the same day',
                       desc: isFr
-                        ? 'Vous pouvez changer le logo ET le nom (ou tout autre élément) le même jour. Toutes les actions s’exécuteront à minuit.'
-                        : 'You can update the icon AND name (or any combination of assets) on the same day. All scheduled changes run together.',
+                        ? 'Vous pouvez modifier le logo et le nom (ou n\'importe quelle combinaison) le même jour. Les changements sont appliqués ensemble à minuit.'
+                        : 'You can change the icon and the name (or any combination) on the same day. The changes are applied together at midnight.',
                     },
                     {
                       num: '03',
-                      title: isFr ? 'Priorité visuelle en cas de doublon' : 'Visual priority for duplicates',
+                      title: isFr ? 'Doublons' : 'Duplicates',
                       desc: isFr
-                        ? 'Si plusieurs salons existent pour le même élément le même jour (ex : deux salons l-25-12), le salon situé le plus haut dans la catégorie prime.'
-                        : 'If multiple channels exist for the same asset type on the same day, the channel positioned highest in the category list takes precedence.',
+                        ? 'Si plusieurs salons existent pour le même type à la même date (par exemple deux salons l-25-12), c\'est celui qui se trouve le plus haut dans la catégorie qui est utilisé.'
+                        : 'If several channels exist for the same type on the same date, the one placed highest in the category is used.',
                     },
                   ].map((rule) => (
                     <li
@@ -219,23 +216,23 @@ export function DocsView({
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? 'Fuseau Horaire (Timezone)' : 'Timezone Configuration'}
+                  {isFr ? 'Fuseau horaire' : 'Timezone'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? "Par défaut, Logoto déclenche les modifications du serveur à 00h00 UTC. Vous pouvez choisir un fuseau IANA (avec gestion automatique de l'heure d'été) ou un décalage fixe UTC± lors de /setup ou via /settings."
-                    : 'By default, Logoto triggers server updates at 00:00 UTC. You can select an IANA timezone (with automatic Daylight Saving Time) or a fixed UTC± offset during /setup or via /settings.'}
+                    ? "Par défaut, Logoto applique les changements à 00h00 UTC. Lors de /setup, ou plus tard via /settings, vous pouvez choisir un fuseau IANA (heure d'été gérée automatiquement) ou un décalage fixe UTC±."
+                    : 'By default, Logoto applies changes at 00:00 UTC. During /setup, or later with /settings, you can choose an IANA timezone (daylight saving time is handled automatically) or a fixed UTC± offset.'}
                 </p>
               </div>
 
               <div className="space-y-3">
                 <h2 className="font-display text-xl font-bold text-[#a3ab72] pb-2 border-b border-white/[0.08]">
-                  {isFr ? 'Formats acceptés' : 'Accepted Formats'}
+                  {isFr ? 'Formats acceptés' : 'Accepted formats'}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 space-y-3">
                     <h3 className="font-semibold text-[#F2F3F5] text-sm">
-                      {isFr ? 'Fuseaux IANA (Recommandé)' : 'IANA Timezones (Recommended)'}
+                      {isFr ? 'Fuseaux IANA (recommandé)' : 'IANA timezones (recommended)'}
                     </h3>
                     <div className="flex flex-wrap gap-2 font-mono text-xs text-[#a3ab72]">
                       {['Europe/Paris', 'Europe/London', 'America/Toronto', 'America/New_York', 'UTC'].map(
@@ -252,7 +249,7 @@ export function DocsView({
                   </div>
                   <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 space-y-3">
                     <h3 className="font-semibold text-[#F2F3F5] text-sm">
-                      {isFr ? 'Décalages fixes UTC±' : 'Fixed UTC± Offsets'}
+                      {isFr ? 'Décalages fixes UTC±' : 'Fixed UTC± offsets'}
                     </h3>
                     <div className="flex flex-wrap gap-2 font-mono text-xs text-[#a3ab72]">
                       {['UTC+1', 'UTC+2', 'UTC-5', '+5:30'].map((offset) => (
@@ -270,11 +267,11 @@ export function DocsView({
 
               <div className="rounded-xl bg-[#2b2d31] border border-[#8c935d]/40 p-5 sm:p-6 text-[15px] text-[#b9bbbe] leading-relaxed">
                 <strong className="text-[#a3ab72] block mb-1">
-                  {isFr ? "Exemple d'utilisation" : 'Usage example'}
+                  {isFr ? "Exemple" : 'Example'}
                 </strong>
                 {isFr
-                  ? "Pour que les événements de votre serveur se déclenchent à l'heure française toute l'année (hiver comme été), choisissez Europe/Paris dans /setup, /settings ou sur le Dashboard Web."
-                  : 'To trigger your server events at Paris local time year-round (including DST), select Europe/Paris in /setup, /settings, or the Web Dashboard.'}
+                  ? "Pour que les changements aient lieu à minuit, heure de Paris, toute l'année (heure d'été comprise), choisissez Europe/Paris dans /setup, /settings ou le Dashboard."
+                  : 'To apply changes at midnight Paris time all year round (including daylight saving time), choose Europe/Paris in /setup, /settings or the Dashboard.'}
               </div>
             </section>
           )}
@@ -283,12 +280,12 @@ export function DocsView({
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? 'Les Commandes du Bot Logoto' : 'Logoto Bot Commands'}
+                  {isFr ? 'Commandes' : 'Commands'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? 'Liste complète des commandes slash intégrées à Logoto :'
-                    : 'Complete list of slash commands built into Logoto:'}
+                    ? 'Commandes slash disponibles dans Logoto :'
+                    : 'Slash commands available in Logoto:'}
                 </p>
               </div>
 
@@ -297,32 +294,32 @@ export function DocsView({
                   {
                     cmd: '/setup',
                     desc: isFr
-                      ? 'Assistant de configuration initiale : choix de la langue (FR/EN), du fuseau horaire (IANA ou UTC±) et création de la catégorie Logoto et du salon log-logoto.'
-                      : 'Initial setup wizard: choose language (FR/EN), timezone (IANA or UTC±), and create the Logoto category and log-logoto channel.',
+                      ? 'Assistant de configuration : choix de la langue (FR/EN) et du fuseau horaire (IANA ou UTC±), création de la catégorie Logoto et du salon log-logoto.'
+                      : 'Setup wizard: language (FR/EN) and timezone (IANA or UTC±), creation of the Logoto category and the log-logoto channel.',
                   },
                   {
                     cmd: '/settings',
                     desc: isFr
-                      ? 'Interface de gestion complète : modifier le fuseau ou la langue, créer un événement, modifier ou supprimer un événement existant, et exporter/importer la configuration (.txt).'
-                      : 'Full management panel: edit timezone or language, create events, edit or delete existing events, and export/import configuration (.txt).',
+                      ? 'Panneau de gestion : fuseau horaire, langue, création, modification et suppression d\'événements, export et import de la configuration (.txt).'
+                      : 'Management panel: timezone, language, creating, editing and deleting events, and exporting or importing the configuration (.txt).',
                   },
                   {
                     cmd: '/ping',
                     desc: isFr
-                      ? 'Vérifier la latence WebSocket et le statut du bot.'
-                      : 'Check Logoto WebSocket latency and online status.',
+                      ? 'Affiche la latence WebSocket et l\'état du bot.'
+                      : 'Shows the WebSocket latency and the bot status.',
                   },
                   {
                     cmd: '/help',
                     desc: isFr
-                      ? "Afficher l'aide rapide des commandes, types d'événements et fuseaux horaires dans Discord."
-                      : 'Display a quick localized help summary of commands, event types, and timezones.',
+                      ? "Affiche l'aide : commandes, types d'événements et fuseaux horaires."
+                      : 'Shows help: commands, event types and timezones.',
                   },
                   {
                     cmd: '/about',
                     desc: isFr
-                      ? "Afficher les informations, liens utiles, lien d'invitation et temps de fonctionnement."
-                      : 'Show bot information, useful links, invite URL, and uptime.',
+                      ? "Affiche les informations du bot, les liens utiles, le lien d'invitation et l'heure de démarrage."
+                      : 'Shows bot information, useful links, the invite link and the start time.',
                   },
                 ].map((item) => (
                   <div
@@ -343,12 +340,12 @@ export function DocsView({
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? 'Ajouter un événement' : 'Add a Scheduled Event'}
+                  {isFr ? 'Ajouter un événement' : 'Add an event'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? 'Depuis /settings ou le Dashboard, créez un salon au format {type}-{jour}-{mois}. Sélectionnez un type ci-dessous :'
-                    : 'In /settings or the Web Dashboard, create a channel named {type}-{day}-{month}. Select an event type below:'}
+                    ? 'Depuis /settings ou le Dashboard, créez un événement dont le salon est nommé {type}-{jour}-{mois}. Types disponibles :'
+                    : 'From /settings or the Dashboard, create an event whose channel is named {type}-{day}-{month}. Available types:'}
                 </p>
               </div>
 
@@ -358,29 +355,29 @@ export function DocsView({
                     id: 'l' as const,
                     title: isFr ? 'Logo (l-JJ-MM)' : 'Logo (l-DD-MM)',
                     desc: isFr
-                      ? 'Modifier la photo de profil du serveur à une date précise.'
-                      : 'Change the server icon on a specific date.',
+                      ? 'Change l\'icône du serveur à la date choisie.'
+                      : 'Changes the server icon on the chosen date.',
                   },
                   {
                     id: 'n' as const,
                     title: isFr ? 'Nom (n-JJ-MM)' : 'Name (n-DD-MM)',
                     desc: isFr
-                      ? 'Modifier le nom officiel du serveur à une date précise.'
-                      : 'Change the official server name on a specific date.',
+                      ? 'Change le nom du serveur à la date choisie.'
+                      : 'Changes the server name on the chosen date.',
                   },
                   {
                     id: 'b' as const,
                     title: isFr ? 'Bannière (b-JJ-MM)' : 'Banner (b-DD-MM)',
                     desc: isFr
-                      ? 'Appliquer une bannière personnalisée (Boost Niveau 2+).'
-                      : 'Apply a custom server banner (Boost Level 2+).',
+                      ? 'Applique une bannière (Boost niveau 2 minimum).'
+                      : 'Applies a banner (Boost level 2 or higher).',
                   },
                   {
                     id: 'i' as const,
-                    title: isFr ? "Fond d'invitation (i-JJ-MM)" : 'Invite Splash (i-DD-MM)',
+                    title: isFr ? "Fond d'invitation (i-JJ-MM)" : 'Invite splash (i-DD-MM)',
                     desc: isFr
-                      ? "Personnaliser l'arrière-plan d'invitation (Boost Niveau 1+)."
-                      : 'Customize the invite splash background (Boost Level 1+).',
+                      ? "Applique un fond d'invitation (Boost niveau 1 minimum)."
+                      : 'Applies an invite splash (Boost level 1 or higher).',
                   },
                 ].map((card) => {
                   const active = selectedEvent === card.id;
@@ -412,7 +409,7 @@ export function DocsView({
                 {selectedEvent === 'l' && (
                   <>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
-                      {isFr ? 'Configuration du Logo Automatique' : 'Automatic Logo Configuration'}
+                      {isFr ? 'Logo' : 'Icon'}
                     </h3>
                     <ol className="list-decimal pl-5 space-y-2.5">
                       <li>
@@ -422,7 +419,7 @@ export function DocsView({
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#a3ab72]">
                           l-[JOUR]-[MOIS]
                         </code>{' '}
-                        ({isFr ? 'ex :' : 'e.g.'}{' '}
+                        ({isFr ? 'exemple :' : 'e.g.'}{' '}
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#F2F3F5]">
                           l-25-12
                         </code>
@@ -433,16 +430,16 @@ export function DocsView({
                           {isFr ? 'Taille recommandée :' : 'Recommended size:'}
                         </strong>{' '}
                         {isFr
-                          ? 'Carré parfait de 512 × 512 pixels (.png, .jpg, .jpeg ou .gif via URL HTTPS permanente).'
-                          : '512 × 512 px square (.png, .jpg, .jpeg, or .gif via permanent HTTPS URL).'}
+                          ? 'Image carrée de 512 × 512 pixels (.png, .jpg, .jpeg ou .gif), via un lien HTTPS permanent.'
+                          : 'Square image of 512 × 512 pixels (.png, .jpg, .jpeg or .gif), via a permanent HTTPS link.'}
                       </li>
                       <li>
                         <strong className="text-[#F2F3F5]">
-                          {isFr ? 'Planification :' : 'Scheduling:'}
+                          {isFr ? 'Programmation :' : 'Scheduling:'}
                         </strong>{' '}
                         {isFr
-                          ? "Via /settings → Créer un événement, via le Dashboard Web, ou en collant l'URL permanente dans le sujet du salon."
-                          : 'Via /settings → Create event, the Web Dashboard, or by placing the permanent image URL in the channel topic.'}
+                          ? "Depuis /settings → Créer un événement, depuis le Dashboard, ou en collant le lien permanent dans le sujet du salon."
+                          : 'From /settings → Create event, from the Dashboard, or by pasting the permanent link in the channel topic.'}
                       </li>
                     </ol>
                   </>
@@ -451,7 +448,7 @@ export function DocsView({
                 {selectedEvent === 'n' && (
                   <>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
-                      {isFr ? 'Configuration du Nom Automatique' : 'Automatic Name Configuration'}
+                      {isFr ? 'Nom du serveur' : 'Server name'}
                     </h3>
                     <ol className="list-decimal pl-5 space-y-2.5">
                       <li>
@@ -461,7 +458,7 @@ export function DocsView({
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#a3ab72]">
                           n-[JOUR]-[MOIS]
                         </code>{' '}
-                        ({isFr ? 'ex :' : 'e.g.'}{' '}
+                        ({isFr ? 'exemple :' : 'e.g.'}{' '}
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#F2F3F5]">
                           n-1-1
                         </code>
@@ -472,8 +469,8 @@ export function DocsView({
                           {isFr ? 'Valeur attendue :' : 'Expected value:'}
                         </strong>{' '}
                         {isFr
-                          ? 'Le nouveau nom complet du serveur (entre 2 et 100 caractères) enregistré dans le sujet du salon.'
-                          : 'The new full server name (2 to 100 characters) stored in the channel topic.'}
+                          ? 'Le nouveau nom du serveur (2 à 100 caractères), enregistré dans le sujet du salon.'
+                          : 'The new server name (2 to 100 characters), stored in the channel topic.'}
                       </li>
                     </ol>
                   </>
@@ -482,12 +479,12 @@ export function DocsView({
                 {selectedEvent === 'b' && (
                   <>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
-                      {isFr ? 'Configuration de la Bannière Automatique' : 'Automatic Banner Configuration'}
+                      {isFr ? 'Bannière' : 'Banner'}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#a3ab72]">
                       {isFr
-                        ? 'Prérequis : votre serveur doit posséder le Boost Niveau 2+ pour appliquer des bannières personnalisées.'
-                        : 'Requirement: your server requires Boost Level 2+ to apply custom server banners.'}
+                        ? 'Prérequis : le serveur doit être au moins au niveau de boost 2 pour afficher une bannière.'
+                        : 'Requirement: the server must be at Boost level 2 or higher to display a banner.'}
                     </p>
                     <ol className="list-decimal pl-5 space-y-2.5">
                       <li>
@@ -497,7 +494,7 @@ export function DocsView({
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#a3ab72]">
                           b-[JOUR]-[MOIS]
                         </code>{' '}
-                        ({isFr ? 'ex :' : 'e.g.'}{' '}
+                        ({isFr ? 'exemple :' : 'e.g.'}{' '}
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#F2F3F5]">
                           b-25-12
                         </code>
@@ -508,8 +505,8 @@ export function DocsView({
                           {isFr ? 'Taille recommandée :' : 'Recommended size:'}
                         </strong>{' '}
                         {isFr
-                          ? '960 × 540 pixels (ratio 16:9). Centrez les éléments importants pour éviter les recadrages.'
-                          : '960 × 540 pixels (16:9 ratio). Keep key elements centered to avoid cropping.'}
+                          ? '960 × 540 pixels (16:9). Gardez les éléments importants au centre pour éviter qu\'ils soient recadrés.'
+                          : '960 × 540 pixels (16:9). Keep important elements in the center so they are not cropped.'}
                       </li>
                     </ol>
                   </>
@@ -519,13 +516,13 @@ export function DocsView({
                   <>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#F2F3F5]">
                       {isFr
-                        ? "Configuration du Fond d'Invitation Automatique"
-                        : 'Automatic Invite Splash Configuration'}
+                        ? "Fond d'invitation"
+                        : 'Invite splash'}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#a3ab72]">
                       {isFr
-                        ? "Prérequis : votre serveur doit posséder le Boost Niveau 1+ pour appliquer une image de fond d'invitation."
-                        : 'Requirement: your server requires Boost Level 1+ to apply a custom invite splash.'}
+                        ? "Prérequis : le serveur doit être au moins au niveau de boost 1 pour afficher un fond d'invitation."
+                        : 'Requirement: the server must be at Boost level 1 or higher to display an invite splash.'}
                     </p>
                     <ol className="list-decimal pl-5 space-y-2.5">
                       <li>
@@ -535,7 +532,7 @@ export function DocsView({
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#a3ab72]">
                           i-[JOUR]-[MOIS]
                         </code>{' '}
-                        ({isFr ? 'ex :' : 'e.g.'}{' '}
+                        ({isFr ? 'exemple :' : 'e.g.'}{' '}
                         <code className="bg-[#1e1f22] px-1.5 py-0.5 rounded text-[#F2F3F5]">
                           i-14-7
                         </code>
@@ -546,8 +543,8 @@ export function DocsView({
                           {isFr ? 'Taille recommandée :' : 'Recommended size:'}
                         </strong>{' '}
                         {isFr
-                          ? '1920 × 1080 pixels (ratio standard 16:9) pour un rendu net sur desktop et mobile.'
-                          : '1920 × 1080 pixels (16:9 ratio) for sharp rendering across desktop and mobile.'}
+                          ? '1920 × 1080 pixels (16:9), pour un rendu net sur ordinateur et sur mobile.'
+                          : '1920 × 1080 pixels (16:9), for a sharp result on desktop and mobile.'}
                       </li>
                     </ol>
                   </>
@@ -560,12 +557,12 @@ export function DocsView({
             <section className="space-y-6">
               <div className="space-y-3">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F3F5] tracking-tight">
-                  {isFr ? "Obtenir un lien d'image persistant" : 'Getting a Persistent Image Link'}
+                  {isFr ? "Obtenir un lien d'image permanent" : 'Getting a permanent image link'}
                 </h1>
                 <p className="text-base text-[#b9bbbe] leading-relaxed">
                   {isFr
-                    ? "Pour que Logoto puisse appliquer vos logos, bannières ou images d'invitation à l'avenir, l'URL fournie doit rester accessible de manière permanente. Les liens directs Discord expirent rapidement : utilisez un hébergeur permanent."
-                    : 'For Logoto to apply your logos, banners, or invite splashes on future dates, the URL must remain permanently reachable. Because Discord CDN links expire quickly, use a permanent host.'}
+                    ? "Pour que Logoto puisse appliquer une image à une date future, son lien doit rester accessible en permanence. Les liens du CDN Discord expirent rapidement : utilisez un hébergeur durable."
+                    : 'For Logoto to apply an image on a future date, its link must stay accessible permanently. Discord CDN links expire quickly, so use a reliable host.'}
                 </p>
               </div>
 
@@ -584,7 +581,7 @@ export function DocsView({
                       : 'text-[#b9bbbe] hover:text-[#F2F3F5]'
                   }`}
                 >
-                  {isFr ? 'GitHub (Recommandé)' : 'GitHub (Recommended)'}
+                  {isFr ? 'GitHub (recommandé)' : 'GitHub (recommended)'}
                 </button>
                 <button
                   type="button"
@@ -604,7 +601,7 @@ export function DocsView({
               {imageHostTab === 'github' ? (
                 <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 sm:p-6 space-y-5 text-[15px] text-[#b9bbbe] overflow-hidden">
                   <h3 className="font-display text-lg font-bold text-[#F2F3F5]">
-                    {isFr ? 'Héberger via GitHub (Ultra-stable)' : 'Host via GitHub (Ultra-stable)'}
+                    {isFr ? 'Héberger sur GitHub' : 'Host on GitHub'}
                   </h3>
                   <ol className="list-decimal pl-5 space-y-3">
                     <li>
@@ -612,24 +609,24 @@ export function DocsView({
                         {isFr ? 'Créez un dépôt public :' : 'Create a public repository:'}
                       </strong>{' '}
                       {isFr
-                        ? 'Allez sur GitHub, cliquez sur New repository, nommez-le et cochez "Add a README file".'
-                        : 'Go to GitHub, click New repository, name it, and check "Add a README file".'}
+                        ? 'Sur GitHub, cliquez sur New repository, donnez-lui un nom et cochez « Add a README file ».'
+                        : 'On GitHub, click New repository, name it and check "Add a README file".'}
                     </li>
                     <li>
                       <strong className="text-[#F2F3F5]">
-                        {isFr ? 'Téléversez vos images :' : 'Upload your images:'}
+                        {isFr ? 'Ajoutez vos images :' : 'Upload your images:'}
                       </strong>{' '}
                       {isFr
-                        ? 'Cliquez sur "Add file" → "Upload files", déposez vos visuels puis validez avec "Commit changes".'
-                        : 'Click "Add file" → "Upload files", drop your assets, and click "Commit changes".'}
+                        ? 'Cliquez sur « Add file » → « Upload files », déposez vos images, puis validez avec « Commit changes ».'
+                        : 'Click "Add file" → "Upload files", drop your images, then click "Commit changes".'}
                     </li>
                     <li>
                       <strong className="text-[#F2F3F5]">
-                        {isFr ? "Obtenez l'URL brute (Raw) :" : 'Get the Raw URL:'}
+                        {isFr ? "Récupérez le lien brut (Raw) :" : 'Get the Raw link:'}
                       </strong>{' '}
                       {isFr
-                        ? 'Ouvrez votre image sur GitHub puis cliquez sur "Raw". L’URL doit commencer par :'
-                        : 'Open your image on GitHub and click "Raw". The URL should begin with:'}{' '}
+                        ? 'Ouvrez l\'image sur GitHub, puis cliquez sur « Raw ». Le lien doit commencer par :'
+                        : 'Open the image on GitHub, then click "Raw". The link should start with:'}{' '}
                       <code className="inline-block mt-1 bg-[#1e1f22] px-2 py-0.5 rounded text-xs sm:text-sm text-[#a3ab72] break-all">
                         https://raw.githubusercontent.com/...
                       </code>
@@ -660,7 +657,7 @@ export function DocsView({
               ) : (
                 <div className="rounded-xl bg-[#2b2d31] border border-white/[0.08] p-5 sm:p-6 space-y-4 text-[15px] text-[#b9bbbe]">
                   <h3 className="font-display text-lg font-bold text-[#F2F3F5]">
-                    {isFr ? 'Hébergeurs Gratuits (ImgBB / Imgur)' : 'Free Hosts (ImgBB / Imgur)'}
+                    {isFr ? 'Hébergeurs gratuits (ImgBB / Imgur)' : 'Free hosts (ImgBB / Imgur)'}
                   </h3>
                   <ol className="list-decimal pl-5 space-y-3">
                     <li>
@@ -685,20 +682,20 @@ export function DocsView({
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
                       </a>{' '}
                       {isFr
-                        ? "et téléversez votre image sans date d'expiration."
-                        : 'and upload your image without an expiration timer.'}
+                        ? "et envoyez votre image sans date d'expiration."
+                        : 'and upload your image without an expiration date.'}
                     </li>
                     <li>
                       {isFr
-                        ? 'Sélectionnez impérativement le « Lien direct » (Direct Link) se terminant par .png, .jpg ou .gif.'
-                        : 'Copy the "Direct Link" ending in .png, .jpg, or .gif.'}
+                        ? 'Copiez impérativement le « lien direct » (Direct Link), qui se termine par .png, .jpg ou .gif.'
+                        : 'Copy the "Direct Link", which ends in .png, .jpg or .gif.'}
                     </li>
                   </ol>
                 </div>
               )}
 
               <p className="text-sm text-[#b9bbbe]">
-                {isFr ? "Besoin d'aide supplémentaire ? " : 'Need additional help? '}
+                {isFr ? "Besoin d'aide ? " : 'Need help? '}
                 <a
                   href={EXTERNAL_LINKS.supportInvite}
                   target="_blank"
